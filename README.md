@@ -2,7 +2,7 @@
 
 **A little wonder. A world of learning.**
 
-Wyrmfern Hall is an original educational fantasy world for children. The site currently includes a coming-soon homepage and the Lantern Vault, a hidden adventure with three reasoning challenges, hints, explanations, and a Lantern Keeper achievement.
+Wyrmfern Hall is an original educational fantasy world for children. The Great Hall and four schools are open for exploration while educational adventures are being prepared. The Lantern Vault is a hidden adventure with three reasoning challenges, hints, explanations, and a Lantern Keeper achievement.
 
 ## Local development
 
@@ -13,7 +13,7 @@ npm ci
 npm run dev
 ```
 
-Open [localhost:3000](http://localhost:3000). To enter the Vault, use the star beneath the homepage artwork.
+Open [localhost:3000](http://localhost:3000) and choose **Enter Wyrmfern Hall** to visit the four schools. To enter the Vault, use the star beneath the homepage artwork.
 
 ```sh
 npm run lint
@@ -28,10 +28,12 @@ The project uses the Next.js App Router, React, TypeScript, Tailwind CSS, and ro
 
 | Route or area | Source |
 | --- | --- |
-| `/` | [Coming-soon page and responsive hero](src/app/page.tsx) |
+| `/` | [Public entrance and responsive hero](src/app/page.tsx) |
 | Secret Passage | [Star interaction](src/components/SecretPassage.tsx) |
 | `/lantern-vault` | [Hidden adventure](src/app/lantern-vault/page.tsx) and [player](src/app/lantern-vault/vault.tsx) |
-| Site and homepage metadata | [SEO definitions](src/app/seo.ts) |
+| `/great-hall` | [Academy navigation](src/app/great-hall/page.tsx) |
+| `/schools/[school]` | [School route](src/app/schools/%5Bschool%5D/page.tsx) and [school catalog](src/content/schools.ts) |
+| Site and public-page metadata | [SEO definitions](src/app/seo.ts) |
 | `/robots.txt` and `/sitemap.xml` | [Crawler rules](src/app/robots.ts) and [sitemap](src/app/sitemap.ts) |
 | `/icon.png` and hero artwork | [App icon](src/app/icon.png) and [public images](public/images) |
 

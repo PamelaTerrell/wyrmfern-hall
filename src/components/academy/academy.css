@@ -1,0 +1,355 @@
+.academy-preview {
+  --academy-ground: #09251c;
+  --academy-ink: #f7ecd4;
+  --academy-muted: #d6dccd;
+  --academy-gold: #e6c17a;
+  --academy-line: #887443;
+  --academy-gutter: clamp(1rem, 3vw, 2.5rem);
+  min-height: 100svh;
+  background: var(--academy-ground);
+  color: var(--academy-ink);
+}
+
+.academy-preview :focus-visible {
+  outline: 3px solid #ffe3a0;
+  outline-offset: 4px;
+}
+
+.academy-masthead {
+  border-bottom: 1px solid #7a633c;
+  background: #061b15;
+}
+
+.academy-masthead-inner,
+.academy-main {
+  width: min(72rem, calc(100% - 2 * var(--academy-gutter)));
+  margin-inline: auto;
+}
+
+.academy-masthead-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 1rem;
+  min-height: 4rem;
+  padding-block: .375rem;
+}
+
+.academy-brand,
+.academy-masthead-link {
+  display: inline-flex;
+  min-height: 3rem;
+  align-items: center;
+}
+
+.academy-brand {
+  gap: .625rem;
+  font: 1.25rem/1.15 Georgia, "Times New Roman", serif;
+  color: var(--academy-ink);
+  text-decoration: none;
+}
+
+.academy-brand-crest {
+  width: 3rem;
+  flex: none;
+}
+
+.academy-masthead-link {
+  color: var(--academy-gold);
+  font-size: .9375rem;
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+
+.academy-masthead-link:hover {
+  color: #fff0cc;
+}
+
+.academy-main {
+  padding-block: clamp(1.75rem, 4vw, 3.25rem) clamp(2.75rem, 6vw, 5rem);
+}
+
+.academy-main h1,
+.academy-main h2,
+.academy-school-name {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+}
+
+.academy-artwork,
+.academy-artwork img {
+  display: block;
+  width: 100%;
+}
+
+.academy-artwork img {
+  height: 100%;
+  object-fit: contain;
+  color: var(--academy-ink);
+}
+
+.academy-hall-welcome {
+  max-width: 41rem;
+  margin: 0 auto clamp(1.5rem, 3vw, 2.25rem);
+  text-align: center;
+}
+
+.academy-hall-welcome h1 {
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  line-height: 1.04;
+}
+
+.academy-hall-welcome p {
+  margin-top: .75rem;
+  color: var(--academy-muted);
+  font-size: clamp(1rem, 2vw, 1.125rem);
+  line-height: 1.6;
+}
+
+.academy-hall-scene,
+.academy-environment {
+  border: 1px solid var(--academy-line);
+  background: #102b23;
+}
+
+.academy-hall-scene {
+  position: relative;
+  border-radius: .5rem;
+  box-shadow: 0 1rem 2.5rem #020e0a70;
+}
+
+.academy-hall-scene img {
+  border-radius: calc(.5rem - 1px);
+}
+
+.academy-illustrated-doors {
+  display: none;
+}
+
+@media (min-width: 64rem) {
+  .academy-illustrated-doors {
+    position: absolute;
+    inset: 49% 19% 23%;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 3.4%;
+  }
+
+  .academy-illustrated-door {
+    display: grid;
+    place-items: end center;
+    padding-bottom: .625rem;
+    border: 2px solid transparent;
+    border-radius: 45% 45% .25rem .25rem;
+    color: #ffe3a0;
+    text-decoration: none;
+  }
+
+  .academy-illustrated-door span {
+    display: grid;
+    width: 2rem;
+    height: 2rem;
+    place-items: center;
+    border: 1px solid #ffe3a0;
+    border-radius: 50%;
+    background: #102d23;
+    font-size: 1.25rem;
+  }
+
+  .academy-illustrated-door:hover,
+  .academy-illustrated-door:focus-visible {
+    border-color: #ffe3a0;
+    background: #102d2340;
+  }
+
+  .academy-illustrated-door:focus-visible {
+    box-shadow: 0 0 0 7px #071e17;
+  }
+}
+
+.academy-school-navigation {
+  margin-top: clamp(1.75rem, 4vw, 3rem);
+}
+
+.academy-school-navigation h2,
+.academy-learning h2 {
+  color: var(--academy-ink);
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  line-height: 1.15;
+}
+
+.academy-school-navigation p,
+.academy-learning p {
+  margin-top: .5rem;
+  color: var(--academy-muted);
+  line-height: 1.55;
+}
+
+.academy-entrances {
+  display: grid;
+  gap: .625rem 1rem;
+  margin-top: 1.25rem;
+  padding: 0;
+  list-style: none;
+}
+
+.academy-entrance {
+  display: flex;
+  align-items: center;
+  gap: .625rem;
+  min-height: 5.5rem;
+  height: 100%;
+  padding: .625rem .75rem;
+  border: 1px solid var(--academy-line);
+  border-inline-start: 3px solid var(--school-ink);
+  border-radius: .25rem;
+  background: var(--school-surface);
+  color: var(--academy-ink);
+  text-decoration: none;
+}
+
+.academy-entrance:hover,
+.academy-entrance:focus-visible {
+  border-color: var(--school-ink);
+}
+
+.academy-entrance:hover .academy-school-name,
+.academy-entrance:focus-visible .academy-school-name {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.academy-entrance-crest {
+  width: 4rem;
+  flex: none;
+}
+
+.academy-school-name,
+.academy-entrance-identity {
+  display: block;
+}
+
+.academy-school-name {
+  font-size: clamp(1.15rem, 2.1vw, 1.45rem);
+  line-height: 1.14;
+}
+
+.academy-entrance-identity {
+  margin-top: .25rem;
+  color: var(--school-ink);
+  font-size: .875rem;
+  line-height: 1.35;
+}
+
+.academy-school-lead {
+  display: grid;
+  gap: clamp(1.5rem, 4vw, 3rem);
+  align-items: center;
+}
+
+.academy-school-welcome {
+  min-width: 0;
+}
+
+.academy-school-crest {
+  width: 8rem;
+  margin-bottom: 1.25rem;
+  box-shadow: 0 .75rem 1.75rem #020e0a75;
+}
+
+.academy-identity {
+  margin-bottom: .625rem;
+  color: var(--school-ink);
+  font-size: .875rem;
+  font-weight: 700;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+}
+
+.academy-school-welcome h1 {
+  font-size: clamp(2.4rem, 5vw, 4.2rem);
+  line-height: 1;
+}
+
+.academy-motto {
+  margin-block: .75rem;
+  color: var(--school-ink);
+  font: italic 1.35rem/1.3 Georgia, "Times New Roman", serif;
+}
+
+.academy-age {
+  color: var(--academy-muted);
+  font-size: .9375rem;
+}
+
+.academy-introduction {
+  max-width: 39rem;
+  margin-top: 1.125rem;
+  color: var(--academy-ink);
+  line-height: 1.65;
+}
+
+.academy-environment {
+  min-width: 0;
+  border-radius: .375rem;
+  box-shadow: 0 1rem 2.5rem #020e0a70;
+}
+
+.academy-environment img {
+  border-radius: calc(.375rem - 1px) calc(.375rem - 1px) 0 0;
+}
+
+.academy-environment figcaption {
+  padding: .75rem 1rem;
+  border-top: 1px solid var(--academy-line);
+  background: var(--school-surface);
+  color: var(--school-ink);
+  border-radius: 0 0 calc(.375rem - 1px) calc(.375rem - 1px);
+}
+
+.academy-environment h2 {
+  font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+  line-height: 1.2;
+}
+
+.academy-learning {
+  display: grid;
+  gap: 1.5rem clamp(1.5rem, 5vw, 4rem);
+  margin-top: clamp(2rem, 6vw, 4.5rem);
+  padding-top: clamp(1.5rem, 4vw, 2.5rem);
+  border-top: 1px solid var(--academy-line);
+}
+
+.academy-subjects {
+  display: grid;
+  gap: .5rem 1.75rem;
+  margin: 0;
+  padding-inline-start: 1.25rem;
+  list-style: disc;
+  line-height: 1.55;
+}
+
+.academy-subjects li::marker {
+  color: var(--school-ink);
+}
+
+@media (min-width: 36rem) {
+  .academy-entrances,
+  .academy-subjects {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 52rem) {
+  .academy-school-lead,
+  .academy-learning {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2.25fr);
+  }
+}
+
+@media (min-width: 67rem) {
+  .academy-entrances {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
