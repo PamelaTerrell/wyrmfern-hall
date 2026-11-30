@@ -31,6 +31,10 @@ const puzzles = [
   },
 ];
 
+function focusFeedback(element: HTMLDivElement | null) {
+  element?.focus();
+}
+
 export default function LanternVault() {
   const [entrance, setEntrance] = useState<"checking" | "open" | "closed">("checking");
   const [stage, setStage] = useState(0);
@@ -42,19 +46,29 @@ export default function LanternVault() {
   const heading = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
-    const fromStar = new URLSearchParams(window.location.search).get("passage") === "star";
-    let allowed = fromStar;
-    try {
-      allowed ||= sessionStorage.getItem("wyrmfern-passage") === "open";
-      if (fromStar) sessionStorage.setItem("wyrmfern-passage", "open");
-    } catch { /* The query grants this visit when storage is unavailable. */ }
-    setEntrance(allowed ? "open" : "closed");
-    if (fromStar) window.history.replaceState(null, "", window.location.pathname);
+    // Check the browser URL after the route has committed, including on return visits.
+    const frame = requestAnimationFrame(() => {
+      const fromStar = new URLSearchParams(window.location.search).get("passage") === "star";
+      let allowed = fromStar;
+      try {
+        if (fromStar) sessionStorage.setItem("wyrmfern-passage", "open");
+        else allowed = sessionStorage.getItem("wyrmfern-passage") === "open";
+      } catch {
+        // The star marker still opens this visit when storage is unavailable.
+      }
+      setEntrance(allowed ? "open" : "closed");
+      if (fromStar) window.history.replaceState(null, "", window.location.pathname);
+    });
+    return () => cancelAnimationFrame(frame);
   }, []);
+
+  function focusHeading() {
+    requestAnimationFrame(() => heading.current?.focus());
+  }
 
   function advance() {
     setStage(stage + 1); setChoice(""); setHint(false); setFeedback(""); setSolved(false);
-    requestAnimationFrame(() => heading.current?.focus());
+    focusHeading();
   }
   function check() {
     if (!choice) { setFeedback("Choose an answer first, curious explorer."); return; }
@@ -64,6 +78,7 @@ export default function LanternVault() {
   }
   function restart() {
     setStage(0); setChoice(""); setHint(false); setFeedback(""); setSolved(false); setStarted(false);
+    focusHeading();
   }
   const complete = stage === puzzles.length;
   const lit = complete ? 3 : stage + (solved ? 1 : 0);
@@ -83,13 +98,15 @@ export default function LanternVault() {
             <ol className="wv-lanterns" aria-label={`${lit} of 3 lanterns lit`}>
               {["Pattern", "Mixture", "Logic"].map((name, i) => <li key={name} className={i < lit ? "wv-lit" : ""}><span aria-hidden="true">✦</span><span>{name}</span><small>{i < lit ? "Lit" : "Waiting"}</small></li>)}
             </ol>
-            {!started ? <section className="wv-card wv-center"><span className="wv-emblem" aria-hidden="true">☾</span><p className="wv-eyebrow">YOU FOUND THE PASSAGE</p><h2>A little light goes a long way.</h2><p>The Hall’s garden dragon has left you a challenge. Wake three lanterns using patterns, numbers, and careful reasoning.</p><p>No timer. No lost lives. Hints are always welcome. Bring a grown-up or a pencil if you like.</p><button className="wv-button" onClick={() => { setStarted(true); requestAnimationFrame(() => heading.current?.focus()); }}>Begin the adventure →</button></section>
+            {!started ? <section className="wv-card wv-center"><span className="wv-emblem" aria-hidden="true">☾</span><p className="wv-eyebrow">YOU FOUND THE PASSAGE</p><h2 ref={heading} tabIndex={-1}>A little light goes a long way.</h2><p>The Hall’s garden dragon has left you a challenge. Wake three lanterns using patterns, numbers, and careful reasoning.</p><p>No timer. No lost lives. Hints are always welcome. Bring a grown-up or a pencil if you like.</p><button className="wv-button" onClick={() => { setStarted(true); focusHeading(); }}>Begin the adventure →</button></section>
             : complete ? <section className="wv-card wv-center"><span className="wv-emblem" aria-hidden="true">✺</span><p className="wv-eyebrow">ALL THREE LANTERNS ARE ALIGHT</p><h2 ref={heading} tabIndex={-1}>Welcome, Lantern Keeper.</h2><p>You noticed a pattern, balanced a mixture, and tested a tricky claim. The Hall shines brighter because you kept thinking.</p><div className="wv-award">✦<br/>LANTERN KEEPER<br/><small>Curiosity · Reasoning · Persistence</small></div><p className="wv-reflect">Tell someone: Which puzzle made you change your mind—and why?</p><div className="wv-actions"><button className="wv-button" onClick={restart}>Play again</button><Link className="wv-secondary" href="/">Return to the Hall</Link></div></section>
             : <section className="wv-card"><p className="wv-eyebrow">CHALLENGE {stage + 1} OF 3 · {puzzle.skill}</p><h2 ref={heading} tabIndex={-1}><span aria-hidden="true">{puzzle.symbol} </span>{puzzle.title}</h2><p>{puzzle.story}</p><div className="wv-clue">{puzzle.display}</div>
               <fieldset disabled={solved}><legend>Choose your answer</legend><div className="wv-options">{puzzle.choices.map(answer => <label key={answer} className={choice === answer ? "wv-selected" : ""}><input type="radio" name={`puzzle-${stage}`} value={answer} checked={choice === answer} onChange={() => { setChoice(answer); setFeedback(""); }} /><span>{answer}</span></label>)}</div></fieldset>
               <div className="wv-actions">{!solved && <button className="wv-button" onClick={check}>Light the lantern</button>}<button className="wv-secondary" aria-expanded={hint} aria-controls="vault-hint" onClick={() => setHint(!hint)}>{hint ? "Hide hint" : "Ask for a hint"}</button></div>
-              {hint && <p className="wv-hint" id="vault-hint">✧ {puzzle.hint}</p>}
-              <div className={solved ? "wv-feedback wv-success" : "wv-feedback"} role="status" aria-live="polite" aria-atomic="true">{feedback}</div>
+              <p className="wv-hint" id="vault-hint" hidden={!hint}>✧ {puzzle.hint}</p>
+              {solved
+                ? <div className="wv-feedback wv-success" ref={focusFeedback} tabIndex={-1}>{feedback}</div>
+                : <div className="wv-feedback" role="status" aria-live="polite" aria-atomic="true">{feedback}</div>}
               {solved && <button className="wv-button" onClick={advance}>{stage === 2 ? "Open the vault →" : "Next mystery →"}</button>}
             </section>}
             <footer className="wv-footer">An original Wyrmfern Hall adventure. No account needed. Progress lasts until this page is refreshed.</footer>

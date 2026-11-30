@@ -14,7 +14,6 @@ export default function Home() {
             srcSet="/images/wyrmfern-coming-soon-mobile.png"
           />
 
-          {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/images/wyrmfern-coming-soon.png"
             alt="A golden dragon guards an open book in an enchanted forest. Wyrmfern Hall. A little wonder. A world of learning. Coming soon."
