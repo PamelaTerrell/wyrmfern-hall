@@ -1,9 +1,12 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { CSSProperties } from "react";
 import { AcademyArtwork } from "@/components/academy/artwork";
 import { AcademyFrame } from "@/components/academy/frame";
 import { publicPageMetadata } from "@/app/seo";
 import { findSchool, schools } from "@/content/schools";
+import { adventurePath, findAdventure } from "@/content/adventures";
+import "@/components/adventure/adventure.css";
 
 type SchoolPageProps = { params: Promise<{ school: string }> };
 
@@ -31,6 +34,7 @@ export async function generateMetadata({ params }: SchoolPageProps) {
 
 export default async function SchoolPage({ params }: SchoolPageProps) {
   const school = await resolveSchool(params);
+  const adventures = school.adventureRefs.map(findAdventure).filter((adventure) => adventure !== undefined);
 
   return (
     <AcademyFrame navigation="great-hall">
@@ -66,12 +70,29 @@ export default async function SchoolPage({ params }: SchoolPageProps) {
         <section className="academy-learning" aria-labelledby="learning-opportunities">
           <div>
             <h2 id="learning-opportunities">Learning opportunities</h2>
-            <p>Adventures are being prepared around these subjects.</p>
+            <p>{adventures.length ? "Explore these subjects through stories and investigations." : "Adventures are being prepared around these subjects."}</p>
           </div>
           <ul className="academy-subjects">
             {school.subjects.map((subject) => <li key={subject}>{subject}</li>)}
           </ul>
         </section>
+        {adventures.length > 0 && (
+          <section className="adventure-school-shelf" aria-labelledby="school-adventures">
+            <h2 id="school-adventures">Adventures Await</h2>
+            {adventures.map((adventure) => (
+              <div key={adventure.id} className="adventure-school-feature">
+                <AcademyArtwork artwork={adventure.cover} kind="scene" sizes="(max-width: 48rem) 94vw, 30rem" />
+                <div>
+                  <p className="adventure-label">{adventure.subject} · {adventure.access}</p>
+                  <h3>{adventure.title}</h3>
+                  <p>{adventure.description}</p>
+                  <p>Suggested ages {adventure.ages.join("–")} · About {adventure.minutes.join("–")} minutes</p>
+                  <Link className="adventure-button" href={adventurePath(adventure)} prefetch={false}>Enter the Sleeping Garden adventure</Link>
+                </div>
+              </div>
+            ))}
+          </section>
+        )}
       </article>
     </AcademyFrame>
   );

@@ -169,3 +169,7 @@ The illustrated sky is artistic fantasy. Use accurate astronomical and scientifi
 ## Proposed world elements
 
 The world may grow to include original characters, dragons, libraries, gardens, observatories, secret passages, educational quests, achievements, printable resources, and illustrated stories. Permanent character identities, mythology, school histories, and how fictional magic works remain open for approval.
+
+## The Mystery of the Sleeping Garden
+
+A letter from the Keeper of Lantern School leads an explorer from the Woodland of Discovery to the Sleeping Garden, the Forgotten Greenhouse, the Ancient Waterworks, and the Botanical Research Station. Evidence from those locations guides a caretaker's restoration plan. The Awakened Garden depicts the return of healthy growth over the following days and weeks. Lantern School recognizes the explorer's observation and reasoning with the Guardian of the Garden certificate.

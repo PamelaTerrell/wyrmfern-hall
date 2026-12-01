@@ -6,7 +6,7 @@ import "./academy.css";
 
 type AcademyFrameProps = {
   children: ReactNode;
-  navigation: "entrances" | "great-hall";
+  navigation: "entrances" | "great-hall" | { href: string; label: string };
 };
 
 export function AcademyFrame({ children, navigation }: AcademyFrameProps) {
@@ -22,6 +22,8 @@ export function AcademyFrame({ children, navigation }: AcademyFrameProps) {
           </Link>
           {navigation === "entrances" ? (
             <a href="#school-entrances" className="academy-masthead-link">School entrances</a>
+          ) : typeof navigation === "object" ? (
+            <Link href={navigation.href} prefetch={false} className="academy-masthead-link">{navigation.label}</Link>
           ) : (
             <Link href="/great-hall" prefetch={false} className="academy-masthead-link">Back to the Great Hall</Link>
           )}

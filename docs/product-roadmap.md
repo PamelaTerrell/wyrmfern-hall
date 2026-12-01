@@ -12,9 +12,9 @@ Preserve the coming-soon homepage, responsive artwork, Secret Passage, and hidde
 
 The public homepage opens into the Great Hall and four school environments. A typed school catalog and responsive delivery of the approved artwork support the opening. The Lantern Vault remains a hidden discovery. Educational adventures for the schools are being prepared.
 
-## Next phase · Lantern School pilot
+## Phase III · Lantern School pilot
 
-Confirm an educational objective, reading level, reviewer, and story premise. The planned pilot is one Lantern School experience with a new adventure. Use the pilot to evaluate whether children can navigate, understand the challenges and hints, and explain what they learned. Confirm discovery and indexing before making a pilot adventure public.
+The Mystery of the Sleeping Garden is available free from Lantern School. It introduces observation, plant needs, and evidence-based reasoning through seven investigations, with a family guide, journal, and seedling activity. Observe how learners navigate, use hints, and explain their discoveries. The time estimate and session-based progress remain subjects for future evaluation.
 
 ## Later direction
 

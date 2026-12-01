@@ -4,7 +4,7 @@
 
 Next.js App Router owns routing and metadata. Server Components render the homepage, layout, and Vault route wrapper. Client Components power the Secret Passage and Vault. The homepage uses Tailwind utilities and the Vault uses route-local CSS. Next.js Cache Components and Partial Prefetching are enabled.
 
-The Vault at `/lantern-vault` is a story discovery. The star passes a short-lived URL marker, which the Vault clears after entry, and the browser stores an entrance flag in session storage when available. Without storage, the marker grants entry for the current visit. Puzzle progress is in memory and resets on refresh. The story gate provides no security boundary. The Vault remains crawlable so crawlers can read its `noindex, nofollow` directive. The sitemap lists the homepage, Great Hall, and four school pages.
+The Vault at `/lantern-vault` is a story discovery. The star passes a short-lived URL marker, which the Vault clears after entry, and the browser stores an entrance flag in session storage when available. Without storage, the marker grants entry for the current visit. Puzzle progress is in memory and resets on refresh. The story gate provides no security boundary. The Vault remains crawlable so crawlers can read its `noindex, nofollow` directive. The sitemap lists the homepage, Great Hall, four school pages, Sleeping Garden adventure, and three family resources.
 
 There is no application analytics integration or persisted learning record. Keep the experience free of unnecessary collection of children's personal information, including birth dates. Hosting settings and network behavior should be checked separately when deployment is reviewed.
 
@@ -27,6 +27,18 @@ Generate delivery files from a copy in memory with the existing Sharp dependency
 - Render catalogs and metadata on the server and keep interactive player code on the client. Prerender known public entries where appropriate. Keep drafts out of the published catalog and derive sitemap entries from public, indexable routes.
 - Keep school recommendations flexible and model subjects independently so each school can support several subjects. Begin with the interaction types the pilot needs and share code once a second adventure shows what is reusable.
 - Defer authentication, databases, payments, analytics, AI integrations, and external services.
+
+## Phase III adventure
+
+The public route is `/schools/lantern/adventures/the-mystery-of-the-sleeping-garden`. This first school-specific adventure has three nested resource pages at `family-guide`, `journal`, and `experiment`. All four routes use self-referencing canonical URLs, page-specific metadata, and `index, follow`, and all four appear in the sitemap. The adventure and resources are free. Independent adventure URLs remain an option for adventures shared by multiple schools.
+
+The [adventure catalog](../src/content/adventures/index.ts) resolves the stable IDs in the school catalog. The [typed record](../src/content/adventures/sleeping-garden.ts) supplies the introduction, chapter narratives, science diagrams, vocabulary, evidence, investigations, achievement, and resource links. To add another adventure, define a record with unique chapter and investigation IDs and three choices per investigation. Supply evidence-specific feedback, two hints from general to specific, and an explanation. Connect the record to a school and an approved route. The adventure player can render the same content shape, while subject-specific resource pages can use the shared print layout.
+
+Server pages provide route metadata, artwork links, and family resources. The client player holds only active chapter, solved investigation IDs, selections, and hints in React memory. Each ID counts once. All investigations must be solved before the achievement appears. Previous chapters and the journal allow review. Refresh and replay clear progress. Browser back navigation can restore an in-memory view. There is no adventure browser-storage key, answer submission endpoint, telemetry, or transmission of personalized text.
+
+The completion certificate overlays an optional local name on the approved artwork. It uses the original PNG for printing and an AVIF at screen sizes. The blank print button suppresses the overlay. Named print styles isolate the certificate on one landscape sheet, and the family guide, journal, and experiment print without navigation or controls. Certificate names clear on refresh and replay.
+
+The seven new original PNGs are listed in [the checksum manifest](phase-iii-artwork.sha256). From the repo root, run `shasum -a 256 -c docs/phase-iii-artwork.sha256`. The adventure uses the same four scene widths and original PNG fallback as the academy pages. The full-width certificate AVIF uses quality 85 to preserve lettering.
 
 ## Verification before release
 

@@ -92,3 +92,9 @@ These are references from the current interface. Establish shared tokens when th
 Use native buttons, links, and form controls with clear labels and visible keyboard focus. When an action replaces the focused control, move focus to the resulting explanation or heading. Keep disclosure targets associated with their controls and hide collapsed content from navigation and assistive technologies. Communicate achievement, progress, and feedback with text and visible cues.
 
 Check narrow screens, enlarged text, contrast, keyboard order, reduced motion, and assistive technology as new patterns are added. Preserve the storybook composition when optimizing image delivery. Check that important text is legible at small sizes and available in accessible text.
+
+## Lantern School adventure
+
+Use the academy's woodland architecture, golden guardians, amber lanterns, and illuminated manuscripts to make discoveries feel inviting. The Sleeping Garden pairs uncropped scenes with parchment reading surfaces and lets the story lead each investigation. Keep the style welcoming for any learner.
+
+Use native labeled choices, specific feedback, and hints that move from a broad question to a concrete clue. Show both a text count and lantern symbols. Move focus to the chapter heading after navigation and to the explanation after a correct answer. Give each science diagram an equivalent text explanation. The certificate retains its original lettering, with an optional name in the space above the rule. Printed activities use high-contrast ink and generous writing space.

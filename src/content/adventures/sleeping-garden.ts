@@ -1,0 +1,241 @@
+import type { Adventure } from "./types";
+
+export const sleepingGarden: Adventure = {
+  id: "lantern-sleeping-garden",
+  slug: "the-mystery-of-the-sleeping-garden",
+  school: "lantern",
+  title: "The Mystery of the Sleeping Garden",
+  description: "A sealed letter calls you to an ailing garden. Follow the clues through a forgotten greenhouse and ancient waterworks to help the caretaker plan its recovery.",
+  ages: [7, 9],
+  minutes: [20, 30],
+  subject: "Life science",
+  supportingSubjects: ["Reading comprehension", "Mathematics", "Scientific reasoning", "Engineering awareness", "Observation", "Vocabulary"],
+  access: "Free",
+  objectives: [
+    "Tell a direct observation apart from a prediction or an explanation.",
+    "Describe how light, water, air, and mineral nutrients help plants function.",
+    "Explain how roots, stems, and leaves help a plant and why the amount of water matters.",
+    "Add quantities in milliliters and explain how moving water can turn a waterwheel.",
+    "Use evidence to recommend a restoration plan and explain why observations over time matter.",
+  ],
+  cover: {
+    src: "/images/lantern-sleeping-garden.png", width: 1671, height: 941,
+    alt: "An ivy-covered stone arch opening onto an old glass conservatory in a lantern-lit woodland garden.",
+  },
+  introduction: {
+    title: "The Keeper’s Letter",
+    artwork: {
+      src: "/images/lantern-keepers-letter.png", width: 1671, height: 941,
+      alt: "A sealed letter and a glowing lantern rest on a wooden desk inside a conservatory.",
+    },
+    narrative: [
+      "As you follow the winding paths of the Woodland of Discovery, a golden lantern catches your attention.",
+      "Beneath its warm glow rests a sealed envelope. The seal belongs to Lantern School.",
+      "Someone has left a letter for you.",
+    ],
+    salutation: "Dear Curious Explorer,",
+    letter: [
+      "Something unusual has happened in our beloved garden.",
+      "Some of our plants have stopped growing. Others have lost their color, and their leaves are beginning to droop.",
+      "Our young dragon has been searching for clues, but we need a thoughtful explorer to help us solve this mystery.",
+      "You will need to observe carefully, ask questions, and examine the evidence.",
+      "Do not worry if you do not know all the answers. Discovering them is part of your adventure.",
+      "The garden awaits!",
+    ],
+    signature: "The Keeper of Lantern School",
+    motto: "Curiosity lights the way.",
+  },
+  chapters: [
+    {
+      id: "sleeping-garden", title: "The Sleeping Garden",
+      artwork: {
+        src: "/images/lantern-sleeping-garden.png", width: 1671, height: 941,
+        alt: "An ivy-covered stone arch opening onto an old glass conservatory in a lantern-lit woodland garden.",
+      },
+      narrative: [
+        "You step beneath an ancient stone archway and enter the garden.",
+        "At first, everything appears peaceful. Birds sing, water trickles from a fountain, and sunlight dances across the stone pathways.",
+        "But as you look more closely, you discover that not all the plants are healthy.",
+        "Some have green, upright leaves. Others have pale or drooping leaves.",
+        "Your investigation has begun.",
+      ],
+      discovery: [
+        "An observation is something you notice using your senses or a tool, such as a ruler. A prediction is what you think might happen based on what you know.",
+        "Scientists observe, ask questions, and look for evidence to check possible explanations.",
+      ],
+      evidence: "Some leaves were pale or drooping, while others were green and upright. Those observations help us ask what conditions differed.",
+      investigations: [{
+        id: "observation", title: "Your First Observation",
+        question: "Which statement describes something you could observe directly?",
+        choices: ["The garden has been placed under a spell.", "Some of the plants have drooping leaves.", "The gardener forgot to water every plant."],
+        correct: 1,
+        feedback: ["A spell is a possible story explanation. Look for a clue you could see with your own eyes.", "", "We don’t know what the gardener did. Which choice describes what the leaves actually look like?"],
+        hints: ["Which statement describes something you can actually see?", "Look for the sentence that describes the shape of the leaves."],
+        explanation: "Drooping leaves are something you can observe. The other statements suggest possible explanations. We would need evidence to investigate them.",
+      }],
+    },
+    {
+      id: "greenhouse", title: "The Forgotten Greenhouse",
+      artwork: {
+        src: "/images/lantern-forgotten-greenhouse.png", width: 1670, height: 941,
+        alt: "A young golden dragon beside rows of plants inside an old glass greenhouse with a wooden shutter.",
+      },
+      narrative: [
+        "Inside the conservatory, you discover a young golden dragon sitting beside a row of plants.",
+        "The dragon points its nose toward an ancient shutter mechanism. One shutter has become stuck, blocking much of the daylight from reaching several plants.",
+        "The caretaker’s journal says that the plants are of the same kind and have received equal amounts of water. Could the amount of light be affecting their growth?",
+      ],
+      discovery: [
+        "Most plants use energy from light to make sugars from water and carbon dioxide, a gas in the air. This process is called photosynthesis. It also releases oxygen, another gas.",
+        "Plants use sugars to build new parts and can break down those sugars to release energy. Different plants need different amounts of light. Some thrive in sun, while others grow better in shade.",
+      ],
+      diagram: "photosynthesis",
+      vocabulary: [
+        ["Photosynthesis", "How plants use light energy to make sugars from water and carbon dioxide, releasing oxygen."],
+        ["Carbon dioxide", "A gas in the air that plants use to make sugars."],
+        ["Oxygen", "A gas that plants release during photosynthesis and that plant cells also use to get energy from sugars."],
+      ],
+      evidence: "Several plants received less light after a shutter became stuck. This points to a possible cause we can investigate.",
+      investigations: [{
+        id: "light", title: "The Sunlight Mystery",
+        question: "Two plants of the same kind receive equal amounts of water. One receives suitable light, while the other receives very little. What should you investigate?",
+        choices: ["Whether the second plant is receiving enough light.", "Whether plants prefer golden pots.", "Whether plants can grow better without any light."],
+        correct: 0,
+        feedback: ["", "The clue compares light and water. We have no evidence about pot color.", "Most plants need light to make sugars. Think about the plant receiving less of it."],
+        hints: ["Think about the difference between the two growing locations.", "The water stayed the same. Look at the amount of light."],
+        explanation: "Light provides energy for photosynthesis. Too little light can affect healthy growth. The stuck shutter suggests a possible explanation for some plants, but this observation alone doesn’t prove the cause of every unhealthy plant.",
+      }],
+    },
+    {
+      id: "waterworks", title: "The Ancient Waterworks",
+      artwork: {
+        src: "/images/lantern-ancient-waterworks.png", width: 1672, height: 941,
+        alt: "A large wooden waterwheel turning beside stone channels and a woodland garden.",
+      },
+      narrative: [
+        "Following the sound of rushing water, you discover an enormous wooden waterwheel. The wheel turns as water flows over it. Nearby, channels carry water toward the garden.",
+        "But something is wrong. Leaves and branches have collected in one channel, reducing the amount of water reaching a planting bed.",
+        "You examine the soil and record your observations.",
+      ],
+      discovery: [
+        "Water carries dissolved mineral nutrients through a plant and helps keep its leaves and stems firm. Too little water can make a plant wilt. In soil that stays waterlogged, water fills many of the air spaces, so roots may get too little oxygen.",
+        "Check the soil and consider that plant’s needs before watering. A moisture level that suits one kind of plant may not suit another.",
+        "Moving water pushes the wheel and makes it turn. People have used this turning motion to drive machinery, such as the millstones that grind grain.",
+      ],
+      diagram: "moisture",
+      vocabulary: [
+        ["Irrigation", "Bringing water to plants, for example through a channel."],
+        ["Drainage", "The way extra water moves away from soil."],
+        ["Moisture", "The amount of water in something, such as soil."],
+      ],
+      evidence: "A blocked irrigation channel reduced the water reaching one planting bed. The soil in that bed was very dry.",
+      investigations: [
+        {
+          id: "water", title: "Follow the Water",
+          question: "One planting bed has very dry soil. Its irrigation channel is blocked. What is the most reasonable first action?",
+          choices: ["Pour as much water as possible into every planting bed.", "Close every irrigation channel.", "Ask the caretaker to clear the blockage and check the soil moisture."],
+          correct: 2,
+          feedback: ["More water can make other beds too wet. Our evidence points to a problem in one channel.", "Closing other channels could leave more plants without water. How could we help the dry bed?", ""],
+          hints: ["How could we restore water without giving the plants too much?", "Deal with the blockage, then check how wet the soil is."],
+          explanation: "Restoring water to the affected bed and checking moisture helps the caretaker give those plants an appropriate amount of water.",
+        },
+        {
+          id: "measure", title: "The Measuring Challenge",
+          question: "A container has 100 milliliters of water and room for more. You add 50 milliliters. How much water does it contain now?",
+          choices: ["50 milliliters.", "150 milliliters.", "200 milliliters."],
+          correct: 1,
+          feedback: ["That is the amount you added. Remember the water already in the container.", "", "200 would mean adding 100. This time you added only 50."],
+          hints: ["Add 100 and 50 together.", "Start at 100 and count up five tens."],
+          explanation: "100 + 50 = 150 milliliters. Using the same units helps scientists compare amounts accurately.",
+        },
+      ],
+    },
+    {
+      id: "research-station", title: "The Botanical Research Station",
+      artwork: {
+        src: "/images/lantern-botanical-research-station.png", width: 1671, height: 941,
+        alt: "A golden dragon looking over a botanical worktable with specimens, books, and scientific instruments.",
+      },
+      narrative: [
+        "You carry your discoveries to the research station. Inside, shelves hold scientific journals, seeds, magnifying glasses, and botanical specimens.",
+        "Your golden dragon companion watches as you examine a plant in a transparent research container.",
+        "For the first time, you can clearly see what is happening beneath the soil.",
+      ],
+      discovery: [
+        "Roots anchor a plant and take up water and dissolved mineral nutrients. The stem supports the plant and helps move substances between roots and leaves.",
+        "In many plants, most photosynthesis happens in the leaves. Healthy roots matter even though we usually can’t see them. Root cells need oxygen to help release energy from sugars.",
+      ],
+      diagram: "plant-structure",
+      vocabulary: [
+        ["Roots", "Parts that anchor a plant and take up water and mineral nutrients."],
+        ["Stem", "The part that supports a plant and carries substances between its parts."],
+        ["Mineral nutrients", "Substances such as potassium that roots can take up from water in the soil."],
+      ],
+      evidence: "Roots need suitable moisture, mineral nutrients, and oxygen to function. This helps explain why both very dry and waterlogged soil can harm many plants.",
+      investigations: [
+        {
+          id: "roots", title: "The Secret Beneath the Soil",
+          question: "Why are healthy roots important to most plants?",
+          choices: ["They absorb water and minerals and help anchor the plant.", "They turn sunlight into food underground.", "They make sure insects never visit the plant."],
+          correct: 0,
+          feedback: ["", "In many plants most photosynthesis happens in the leaves. Look for the job roots do in the soil.", "Insects can still visit plants. Think about what a plant takes up through its roots."],
+          hints: ["Think about what a plant needs from the soil.", "Roots take up water and minerals and hold the plant in place."],
+          explanation: "Roots take up water and mineral nutrients and anchor the plant. Root cells also need oxygen to function properly.",
+        },
+        {
+          id: "oxygen", title: "Too Much of a Good Thing",
+          question: "A plant has been watered so often that its soil stays completely soaked. What might happen?",
+          choices: ["It will always grow faster.", "Its roots may not receive enough oxygen.", "It will no longer need light."],
+          correct: 1,
+          feedback: ["More water doesn’t always mean more growth. Think about the air spaces in the soil.", "", "Water doesn’t replace light. Consider what can happen to roots when water fills the air spaces."],
+          hints: ["Roots need more than just water.", "If water fills the air spaces, less oxygen may reach the roots."],
+          explanation: "Waterlogged soil can leave too little oxygen available to roots. Too much water can harm many plants, even when the leaves receive enough light.",
+        },
+      ],
+    },
+    {
+      id: "awakened-garden", title: "The Awakened Garden",
+      narrative: ["The caretaker has asked you for a plan. Read the journal clues, then decide what to change and what to watch for afterward."],
+      investigations: [{
+        id: "restoration", title: "Solve the Mystery",
+        question: "Your evidence shows that some plants received too little light and others received too little water. What is the best restoration plan?",
+        choices: ["Give every plant unlimited water.", "Keep every plant in darkness.", "Restore suitable light and water, then observe the plants over time."],
+        correct: 2,
+        feedback: ["Unlimited water may harm roots and doesn’t address the stuck shutter. Look for a plan that uses both clues.", "Darkness would make the light problem worse. Which plan also lets the caretaker check the results?", ""],
+        hints: ["Use everything you have discovered about plant needs.", "Match the light and water to the plants, then give changes time to show."],
+        explanation: "Different plants have different needs. Restore suitable growing conditions and observe what changes over the following days and weeks. The evidence helps guide the plan.",
+      }],
+    },
+  ],
+  completion: {
+    title: "The garden awakens",
+    artwork: {
+      src: "/images/lantern-awakened-garden.png", width: 1672, height: 941,
+      alt: "Healthy green plants and returning blossoms surround the sunlit garden, where a golden dragon waits.",
+    },
+    narrative: [
+      "You share your discoveries with the Keeper of Lantern School. The caretaker repairs the greenhouse shutter, clears the blocked irrigation channel, and checks the moisture of the soil.",
+      "Over the following days and weeks, the caretaker continues to observe the plants. Many begin to recover. New leaves appear, stems grow stronger, and healthy blossoms gradually return.",
+      "When you visit again, your golden dragon companion is waiting. You have solved the mystery through curiosity, observation, and scientific reasoning.",
+    ],
+  },
+  achievement: {
+    title: "Guardian of the Garden",
+    school: "Wyrmfern Hall — Lantern School",
+    artwork: {
+      src: "/images/lantern-guardian-of-the-garden-certificate.png", width: 1536, height: 1024,
+      alt: "Ornate Guardian of the Garden certificate with the Lantern School emblem and a blank space for an optional name.",
+    },
+    text: [
+      "You have demonstrated the qualities of a thoughtful explorer.",
+      "You observed. You questioned. You investigated. You discovered.",
+      "Your adventure is complete, but your discoveries are only beginning.",
+      "Curiosity lights the way.",
+    ],
+  },
+  resources: [
+    { slug: "family-guide", label: "Family learning guide" },
+    { slug: "journal", label: "Printable investigation journal" },
+    { slug: "experiment", label: "The Young Botanist’s Light Investigation" },
+  ],
+};

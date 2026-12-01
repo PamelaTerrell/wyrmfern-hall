@@ -39,7 +39,7 @@ export default function Home() {
         </h2>
 
         <p className="mt-4 text-base leading-7 text-[#d3dfd2] sm:text-lg">
-          Step into the Great Hall and explore the four schools. Educational adventures are being prepared.
+          Step into the Great Hall and explore the four schools. Lantern School’s first adventure is free to explore.
         </p>
       </section>
 

@@ -5,7 +5,7 @@ export const siteOrigin = "https://www.wyrmfernhall.com";
 
 const siteName = "Wyrmfern Hall";
 const title = "Wyrmfern Hall | Explore the Academy";
-const description = "Explore the Great Hall and four schools at Wyrmfern Hall, a magical learning world. Educational adventures are being prepared.";
+const description = "Explore the Great Hall and four schools at Wyrmfern Hall, a magical learning world. Play Lantern School’s free Sleeping Garden adventure.";
 
 export const siteMetadata: Metadata = {
   metadataBase: new URL(siteOrigin),

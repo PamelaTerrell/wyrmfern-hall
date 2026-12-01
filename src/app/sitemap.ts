@@ -1,9 +1,18 @@
 import type { MetadataRoute } from "next";
+import { adventurePath } from "@/content/adventures";
+import { sleepingGarden } from "@/content/adventures/sleeping-garden";
 import { schools } from "@/content/schools";
 import { siteOrigin } from "./seo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   // Only public, indexable pages belong here. The secret vault is excluded.
-  const paths = ["/", "/great-hall", ...schools.map(({ slug }) => `/schools/${slug}`)];
+  const garden = adventurePath(sleepingGarden);
+  const paths = [
+    "/",
+    "/great-hall",
+    ...schools.map(({ slug }) => `/schools/${slug}`),
+    garden,
+    ...sleepingGarden.resources.map(({ slug }) => `${garden}/${slug}`),
+  ];
   return paths.map((path) => ({ url: new URL(path, siteOrigin).href }));
 }

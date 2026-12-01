@@ -1,0 +1,181 @@
+"use client";
+
+import Link from "next/link";
+import { useLayoutEffect, useRef, useState } from "react";
+import { AcademyArtwork } from "@/components/academy/artwork";
+import type { Adventure, Chapter } from "@/content/adventures";
+import { Certificate } from "./certificate";
+import { Investigation } from "./investigation";
+import { ScienceDiagram } from "./science-diagram";
+
+const sceneSizes = "(max-width: 54rem) 94vw, 48rem";
+
+function Journal({ chapters, solved, open }: { chapters: readonly Chapter[]; solved: string[]; open: boolean }) {
+  const entries = chapters.filter((chapter) => chapter.evidence && chapter.investigations.every(({ id }) => solved.includes(id)));
+  return (
+    <details className="adventure-journal" open={open || undefined}>
+      <summary>Discovery journal · {entries.length} {entries.length === 1 ? "entry" : "entries"}</summary>
+      {entries.length ? (
+        <dl>{entries.map((chapter) => (
+          <div key={chapter.id}><dt>{chapter.title}</dt><dd>{chapter.evidence}</dd></div>
+        ))}</dl>
+      ) : (
+        <p>Complete your first investigation to begin collecting evidence.</p>
+      )}
+    </details>
+  );
+}
+
+export function AdventurePlayer({ adventure, path }: { adventure: Adventure; path: string }) {
+  const [stage, setStage] = useState(-1);
+  const [solved, setSolved] = useState<string[]>([]);
+  const heading = useRef<HTMLHeadingElement>(null);
+  const focusHeading = useRef(false);
+  const { introduction, chapters, completion, achievement } = adventure;
+  const total = chapters.reduce((count, chapter) => count + chapter.investigations.length, 0);
+  const chapter = chapters[stage];
+  const readyToContinue = chapter?.investigations.every(({ id }) => solved.includes(id));
+  const complete = stage === chapters.length && solved.length === total;
+
+  useLayoutEffect(() => {
+    if (!focusHeading.current) return;
+    heading.current?.focus();
+    focusHeading.current = false;
+  }, [stage]);
+
+  function changeStage(next: number) {
+    focusHeading.current = true;
+    setStage(next);
+  }
+
+  function illuminate(id: string) {
+    setSolved((current) => current.includes(id) ? current : [...current, id]);
+  }
+
+  function replay() {
+    setSolved([]);
+    changeStage(-1);
+  }
+
+  return (
+    <article className="garden-adventure">
+      <header className="adventure-mast">
+        <div>
+          <p className="adventure-label">Lantern School · Adventure 001</p>
+          <h1>{adventure.title}</h1>
+        </div>
+        <p className="adventure-meta">{adventure.subject} · Ages {adventure.ages.join("–")} suggested · About {adventure.minutes.join("–")} minutes · {adventure.access}</p>
+      </header>
+
+      <section className="adventure-progress" aria-label="Investigation progress">
+        <p role="status" aria-atomic="true"><strong>{solved.length} of {total}</strong> investigation lanterns lit</p>
+        <ol aria-hidden="true">
+          {Array.from({ length: total }, (_, index) => (
+            <li key={index} className={index < solved.length ? "adventure-lantern-lit" : undefined}>{index < solved.length ? "✦" : "◇"}</li>
+          ))}
+        </ol>
+      </section>
+
+      {stage === -1 && (
+        <>
+          <div className="adventure-stage-lead">
+            <header>
+              <p className="adventure-label">Woodland of Discovery</p>
+              <h2 ref={heading} tabIndex={-1}>{introduction.title}</h2>
+              {introduction.narrative.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+            </header>
+            <AcademyArtwork artwork={introduction.artwork} kind="scene" sizes={sceneSizes} highPriority />
+          </div>
+          <section className="adventure-paper adventure-letter" aria-label="Letter from the Keeper">
+            <p className="adventure-label">From the Keeper of Lantern School</p>
+            <p className="adventure-letter-salutation">{introduction.salutation}</p>
+            {introduction.letter.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+            <p className="adventure-signature">{introduction.signature}</p>
+            <p className="adventure-letter-motto">{introduction.motto}</p>
+            <button type="button" className="adventure-button" onClick={() => changeStage(0)}>
+              {solved.length ? "Return to the investigation" : "Accept the Adventure"}
+            </button>
+          </section>
+        </>
+      )}
+
+      {chapter && (
+        <>
+          <div className={`adventure-stage-lead${chapter.artwork ? "" : " adventure-stage-text"}`}>
+            <header>
+              <p className="adventure-label">Chapter {stage + 1} of {chapters.length}</p>
+              <h2 ref={heading} tabIndex={-1}>{chapter.title}</h2>
+              {chapter.narrative.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+            </header>
+            {chapter.artwork && <AcademyArtwork artwork={chapter.artwork} kind="scene" sizes={sceneSizes} highPriority />}
+          </div>
+          <div className="adventure-paper adventure-chapter" key={chapter.id}>
+            {chapter.discovery && (
+              <section aria-label="Scientific discovery">
+                <h3>Scientific discovery</h3>
+                {chapter.discovery.map((line) => <p key={line}>{line}</p>)}
+                {chapter.diagram && <ScienceDiagram diagram={chapter.diagram} />}
+                {chapter.vocabulary && (
+                  <details className="adventure-vocabulary">
+                    <summary>Field vocabulary</summary>
+                    <dl>{chapter.vocabulary.map(([term, meaning]) => (
+                      <div key={term}><dt>{term}</dt><dd>{meaning}</dd></div>
+                    ))}</dl>
+                  </details>
+                )}
+              </section>
+            )}
+            <Journal chapters={chapters} solved={solved} open={stage === chapters.length - 1} />
+            {chapter.investigations.map((question) => (
+              <Investigation key={question.id} question={question} solved={solved.includes(question.id)} onSolve={() => illuminate(question.id)} />
+            ))}
+            {!readyToContinue && <p className="adventure-next-note">Complete the investigations in this chapter to continue.</p>}
+            <div className="adventure-actions adventure-stage-actions">
+              <button type="button" className="adventure-button adventure-secondary" onClick={() => changeStage(stage - 1)}>
+                {stage === 0 ? "Review the letter" : "Previous chapter"}
+              </button>
+              <button
+                type="button"
+                className="adventure-button"
+                disabled={!readyToContinue}
+                onClick={() => changeStage(stage + 1)}
+              >
+                {stage === chapters.length - 1 ? "Reveal the Awakened Garden" : "Continue to the next chapter"}
+              </button>
+            </div>
+          </div>
+        </>
+      )}
+
+      {complete && (
+        <>
+          <div className="adventure-stage-lead">
+            <header>
+              <p className="adventure-label">All seven lanterns are alight</p>
+              <h2 ref={heading} tabIndex={-1}>{completion.title}</h2>
+              {completion.narrative.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+            </header>
+            <AcademyArtwork artwork={completion.artwork} kind="scene" sizes={sceneSizes} highPriority />
+          </div>
+          <Certificate achievement={achievement} adventureTitle={adventure.title} />
+          <div className="adventure-paper adventure-review">
+            <Journal chapters={chapters} solved={solved} open={false} />
+            <div className="adventure-actions">
+              <button type="button" className="adventure-button adventure-secondary" onClick={() => changeStage(chapters.length - 1)}>
+                Review chapters
+              </button>
+              <button type="button" className="adventure-button" onClick={replay}>Replay adventure</button>
+            </div>
+          </div>
+        </>
+      )}
+
+      <nav className="adventure-resources-links" aria-label="Family resources">
+        {adventure.resources.map((resource) => (
+          <Link key={resource.slug} href={`${path}/${resource.slug}`} prefetch={false}>{resource.label}</Link>
+        ))}
+      </nav>
+      {stage === -1 && <p className="adventure-session-note">Progress stays in this page’s memory. Refreshing or replaying starts a new investigation.</p>}
+    </article>
+  );
+}

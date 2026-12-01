@@ -6,6 +6,7 @@ type AcademyArtworkProps = {
   kind: "crest" | "scene";
   decorative?: boolean;
   highPriority?: boolean;
+  originalForPrint?: boolean;
 };
 
 export function AcademyArtwork({
@@ -14,6 +15,7 @@ export function AcademyArtwork({
   sizes,
   decorative = false,
   highPriority = false,
+  originalForPrint = false,
 }: AcademyArtworkProps) {
   const stem = artwork.src.slice("/images/".length, -".png".length);
   const widths = kind === "crest" ? [160, 384] : [480, 800, 1200, artwork.width];
@@ -23,6 +25,7 @@ export function AcademyArtwork({
 
   return (
     <picture className="academy-artwork" style={{ aspectRatio: `${artwork.width} / ${artwork.height}` }}>
+      {originalForPrint && <source media="print" srcSet={artwork.src} />}
       <source type="image/avif" srcSet={srcSet} sizes={sizes} />
       <img
         src={artwork.src}

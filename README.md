@@ -2,7 +2,7 @@
 
 **A little wonder. A world of learning.**
 
-Wyrmfern Hall is an original educational fantasy world for children. The Great Hall and four schools are open for exploration while educational adventures are being prepared. The Lantern Vault is a hidden adventure with three reasoning challenges, hints, explanations, and a Lantern Keeper achievement.
+Wyrmfern Hall is an original educational fantasy world for children. The Great Hall and four schools are open for exploration. Lantern School offers The Mystery of the Sleeping Garden, a free life science adventure with three family resources. The Lantern Vault is a hidden adventure with three reasoning challenges, hints, explanations, and a Lantern Keeper achievement.
 
 ## Local development
 
@@ -33,6 +33,7 @@ The project uses the Next.js App Router, React, TypeScript, Tailwind CSS, and ro
 | `/lantern-vault` | [Hidden adventure](src/app/lantern-vault/page.tsx) and [player](src/app/lantern-vault/vault.tsx) |
 | `/great-hall` | [Academy navigation](src/app/great-hall/page.tsx) |
 | `/schools/[school]` | [School route](src/app/schools/%5Bschool%5D/page.tsx) and [school catalog](src/content/schools.ts) |
+| `/schools/lantern/adventures/the-mystery-of-the-sleeping-garden` | [Free public adventure](https://www.wyrmfernhall.com/schools/lantern/adventures/the-mystery-of-the-sleeping-garden) and its family guide, journal, and experiment. Enter from Lantern School or open the route directly. |
 | Site and public-page metadata | [SEO definitions](src/app/seo.ts) |
 | `/robots.txt` and `/sitemap.xml` | [Crawler rules](src/app/robots.ts) and [sitemap](src/app/sitemap.ts) |
 | `/icon.png` and hero artwork | [App icon](src/app/icon.png) and [public images](public/images) |
@@ -44,3 +45,4 @@ The project uses the Next.js App Router, React, TypeScript, Tailwind CSS, and ro
 - [Product roadmap](docs/product-roadmap.md)
 - [Design system](docs/design-system.md)
 - [Architecture](docs/architecture.md)
+- [Phase III source artwork checksums](docs/phase-iii-artwork.sha256)

@@ -103,7 +103,7 @@ export const schools: readonly School[] = [
       "Scientific observation and evidence",
       "Logical reasoning and creative problem-solving",
     ],
-    adventureRefs: [],
+    adventureRefs: ["lantern-sleeping-garden"],
   },
   {
     id: "wyrmkeeper",
