@@ -9,6 +9,8 @@ Wyrmfern Hall invites children to explore, discover, read, reason, solve problem
 - Design for keyboard use, assistive technologies, readable language, and a range of screens. Make hints and feedback available through accessible controls, with progress communicated in text as well as visually.
 - Design for child privacy and safety. Collect only information essential to an approved feature. Children should be able to explore the current experience without providing personal information. Advertising and behavioral tracking directed at children are out of scope.
 
+Sleeping Garden uses the current tab’s session storage only for the adventure position and completed investigation IDs. Progress stays in the browser. Certificate names are optional and cleared on refresh or replay. Names, journal responses, and answer selections are never saved in progress storage or sent to a server.
+
 Lantern School's first pilot is The Mystery of the Sleeping Garden. The free public adventure includes a family guide and two printable activities. Its content received a science and reading-level desk review. Learner timing and independent expert review remain open.
 
 ### Sleeping Garden desk review

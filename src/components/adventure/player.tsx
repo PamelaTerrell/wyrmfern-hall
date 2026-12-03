@@ -6,6 +6,7 @@ import { AcademyArtwork } from "@/components/academy/artwork";
 import type { Adventure, Chapter } from "@/content/adventures";
 import { Certificate } from "./certificate";
 import { Investigation } from "./investigation";
+import { restoreProgress, saveProgress, startProgress, type Progress } from "./progress";
 import { ScienceDiagram } from "./science-diagram";
 
 const sceneSizes = "(max-width: 54rem) 94vw, 48rem";
@@ -27,8 +28,8 @@ function Journal({ chapters, solved, open }: { chapters: readonly Chapter[]; sol
 }
 
 export function AdventurePlayer({ adventure, path }: { adventure: Adventure; path: string }) {
-  const [stage, setStage] = useState(-1);
-  const [solved, setSolved] = useState<string[]>([]);
+  const [progress, setProgress] = useState<Progress | null>(null);
+  const { stage, solved } = progress ?? startProgress;
   const heading = useRef<HTMLHeadingElement>(null);
   const focusHeading = useRef(false);
   const { introduction, chapters, completion, achievement } = adventure;
@@ -38,6 +39,16 @@ export function AdventurePlayer({ adventure, path }: { adventure: Adventure; pat
   const complete = stage === chapters.length && solved.length === total;
 
   useLayoutEffect(() => {
+    // Read the browser snapshot after hydration so the server and initial client markup agree.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setProgress(restoreProgress(adventure));
+  }, [adventure]);
+
+  useLayoutEffect(() => {
+    if (progress) saveProgress(adventure, progress);
+  }, [adventure, progress]);
+
+  useLayoutEffect(() => {
     if (!focusHeading.current) return;
     heading.current?.focus();
     focusHeading.current = false;
@@ -45,16 +56,19 @@ export function AdventurePlayer({ adventure, path }: { adventure: Adventure; pat
 
   function changeStage(next: number) {
     focusHeading.current = true;
-    setStage(next);
+    setProgress((current) => ({ ...(current ?? startProgress), stage: next }));
   }
 
   function illuminate(id: string) {
-    setSolved((current) => current.includes(id) ? current : [...current, id]);
+    setProgress((current) => {
+      const previous = current ?? startProgress;
+      return previous.solved.includes(id) ? previous : { ...previous, solved: [...previous.solved, id] };
+    });
   }
 
   function replay() {
-    setSolved([]);
-    changeStage(-1);
+    focusHeading.current = true;
+    setProgress(startProgress);
   }
 
   return (
@@ -175,7 +189,7 @@ export function AdventurePlayer({ adventure, path }: { adventure: Adventure; pat
           <Link key={resource.slug} href={`${path}/${resource.slug}`} prefetch={false}>{resource.label}</Link>
         ))}
       </nav>
-      {stage === -1 && <p className="adventure-session-note">Progress stays in this page’s memory. Refreshing or replaying starts a new investigation.</p>}
+      {stage === -1 && <p className="adventure-session-note">This tab can remember your progress when you refresh. Replaying starts a new investigation.</p>}
     </article>
   );
 }
