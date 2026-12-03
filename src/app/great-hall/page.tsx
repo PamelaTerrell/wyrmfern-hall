@@ -3,6 +3,7 @@ import type { CSSProperties } from "react";
 import { AcademyArtwork } from "@/components/academy/artwork";
 import { AcademyFrame } from "@/components/academy/frame";
 import { publicPageMetadata } from "@/app/seo";
+import { estateMapPath } from "@/content/estate";
 import { academy, schools } from "@/content/schools";
 
 const welcome = "Beyond these doors lie four extraordinary worlds of learning. Follow your curiosity and choose a school to explore.";
@@ -20,6 +21,7 @@ export default function GreatHallPage() {
       <header className="academy-hall-welcome">
         <h1>The Great Hall</h1>
         <p>{welcome}</p>
+        <a className="academy-estate-link" href={estateMapPath}>Explore the Estate Map</a>
       </header>
 
       <div className="academy-hall-scene">

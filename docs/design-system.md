@@ -98,3 +98,7 @@ Check narrow screens, enlarged text, contrast, keyboard order, reduced motion, a
 Use the academy's woodland architecture, golden guardians, amber lanterns, and illuminated manuscripts to make discoveries feel inviting. The Sleeping Garden pairs uncropped scenes with parchment reading surfaces and lets the story lead each investigation. Keep the style welcoming for any learner.
 
 Use native labeled choices, specific feedback, and hints that move from a broad question to a concrete clue. Show both a text count and lantern symbols. Move focus to the chapter heading after navigation and to the explanation after a correct answer. Give each science diagram an equivalent text explanation. The certificate retains its original lettering, with an optional name in the space above the rule. Printed activities use high-contrast ink and generous writing space.
+
+## Estate map
+
+Keep the approved map fully visible at its original aspect ratio. Use small gold lanterns over the landmarks, with larger button targets and a ring to indicate selection. Place names, descriptions, and entrances in a separate parchment panel. The emerald destination directory provides the same controls as the markers and takes priority on narrow screens. Selecting a landmark moves focus to its detail heading. Future landmarks use the plain status “Awaiting discovery.”

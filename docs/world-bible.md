@@ -173,3 +173,11 @@ The world may grow to include original characters, dragons, libraries, gardens, 
 ## The Mystery of the Sleeping Garden
 
 A letter from the Keeper of Lantern School leads an explorer from the Woodland of Discovery to the Sleeping Garden, the Forgotten Greenhouse, the Ancient Waterworks, and the Botanical Research Station. Evidence from those locations guides a caretaker's restoration plan. The Awakened Garden depicts the return of healthy growth over the following days and weeks. Lantern School recognizes the explorer's observation and reasoning with the Guardian of the Garden certificate.
+
+## The Wyrmfern Estate
+
+The official estate map is the owner-selected sunset illustration at `public/images/wyrmfern-estate-map.png`. The Great Hall occupies the central castle. The Enchanted Gardens surround the conservatory at upper left. The Grand Library stands at center left beside books and a globe. The Celestial Observatory sits beneath the sapphire dome at upper right, and the Woodland of Discovery fills the right side around an ancient tree with an illuminated entrance.
+
+The Forgotten Tower stands farther back at upper right. Silvermere fills the lower part of the map beneath Moonstone Bridge, the broad foreground crossing. The Forgotten Ruins lie among the old stone structures at lower left. These four landmarks await future discovery.
+
+The Sleeping Garden, Ancient Waterworks, and Botanical Research Station belong to Lantern School's Woodland of Discovery. The Lantern Vault remains an unmarked secret. The estate map establishes a storybook view of the grounds. The individual school illustrations show the environments in closer detail.

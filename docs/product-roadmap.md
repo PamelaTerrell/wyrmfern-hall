@@ -14,7 +14,15 @@ The public homepage opens into the Great Hall and four school environments. A ty
 
 ## Phase III · Lantern School pilot
 
-The Mystery of the Sleeping Garden is available free from Lantern School. It introduces observation, plant needs, and evidence-based reasoning through seven investigations, with a family guide, journal, and seedling activity. Observe how learners navigate, use hints, and explain their discoveries. The time estimate and session-based progress remain subjects for future evaluation.
+The Mystery of the Sleeping Garden is available free from Lantern School. It introduces observation, plant needs, and evidence-based reasoning through seven investigations, with a family guide, journal, and seedling activity. Observe how learners navigate, use hints, and explain their discoveries. The time estimate remains a subject for future evaluation.
+
+## Phase IV-A · Adventure progress
+
+Sleeping Garden restores the current position and completed investigations on refresh using browser session storage. Replay clears the record. The optional certificate name stays in page memory.
+
+## Phase IV-B · Estate map
+
+The interactive Wyrmfern Estate map is open to visitors. From the Great Hall, visitors can explore an illustrated view of the grounds, visit five existing destinations, and read about four landmarks awaiting discovery. Additional destinations can open as their stories and routes are approved.
 
 ## Later direction
 

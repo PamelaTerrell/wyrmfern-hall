@@ -4,7 +4,7 @@
 
 Next.js App Router owns routing and metadata. Server Components render the homepage, layout, and Vault route wrapper. Client Components power the Secret Passage and Vault. The homepage uses Tailwind utilities and the Vault uses route-local CSS. Next.js Cache Components and Partial Prefetching are enabled.
 
-The Vault at `/lantern-vault` is a story discovery. The star passes a short-lived URL marker, which the Vault clears after entry, and the browser stores an entrance flag in session storage when available. Without storage, the marker grants entry for the current visit. Puzzle progress is in memory and resets on refresh. The story gate provides no security boundary. The Vault remains crawlable so crawlers can read its `noindex, nofollow` directive. The sitemap lists the homepage, Great Hall, four school pages, Sleeping Garden adventure, and three family resources.
+The Vault at `/lantern-vault` is a story discovery. The star passes a short-lived URL marker, which the Vault clears after entry, and the browser stores an entrance flag in session storage when available. Without storage, the marker grants entry for the current visit. Puzzle progress is in memory and resets on refresh. The story gate provides no security boundary. The Vault remains crawlable so crawlers can read its `noindex, nofollow` directive. The sitemap lists the homepage, Great Hall, estate map, four school pages, Sleeping Garden adventure, and three family resources.
 
 There is no application analytics integration or persisted learning record. Keep the experience free of unnecessary collection of children's personal information, including birth dates. Hosting settings and network behavior should be checked separately when deployment is reviewed.
 
@@ -39,6 +39,14 @@ Server pages provide route metadata, artwork links, and family resources. After 
 The completion certificate overlays an optional local name on the approved artwork. It uses the original PNG for printing and an AVIF at screen sizes. The blank print button suppresses the overlay. Named print styles isolate the certificate on one landscape sheet, and the family guide, journal, and experiment print without navigation or controls. Certificate names clear on refresh and replay.
 
 The seven new original PNGs are listed in [the checksum manifest](phase-iii-artwork.sha256). From the repo root, run `shasum -a 256 -c docs/phase-iii-artwork.sha256`. The adventure uses the same four scene widths and original PNG fallback as the academy pages. The full-width certificate AVIF uses quality 85 to preserve lettering.
+
+## Phase IV-B estate map
+
+The Great Hall links to the public map at `/estate-map`. The map uses a self-referencing canonical, the estate illustration for social sharing, and `index, follow`. It appears in the eleven-page sitemap. The Lantern Vault remains excluded.
+
+Add future landmarks to the [typed estate catalog](../src/content/estate.ts) with a stable ID, name, description, and coordinates given as percentages from the top-left corner of the uncropped illustration. Check placement at desktop and tablet widths. A future destination has no link. To open it, set its status to `available` and provide the existing route and entrance label. The catalog supplies both the map overlay and directory, so a new landmark needs no separate interface. Keep the Lantern Vault out of the catalog.
+
+The route renders the shared `AcademyArtwork` with an original PNG fallback. The client explorer holds only the current selection in memory. Its marker layer aligns with the image box at the original 3:2 aspect ratio. The directory remains available at every width and with failed imagery. The [estate artwork manifest](phase-iv-b-artwork.sha256) records the source PNG. The AVIF widths are 480, 800, 1200, and 1536 pixels.
 
 ## Verification before release
 
