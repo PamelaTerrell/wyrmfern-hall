@@ -218,4 +218,12 @@ The Council of Guardians is a fictional gathering of Aurevandor, Fernwyn, Emberw
 - **Letters from the Guardians** are authored, fictional correspondence within academy stories.
 - **The Honoring of Discoveries** celebrates learning, perseverance and curiosity at each explorer’s own pace.
 
-The [official artwork manifest](official-artwork.sha256) records the SHA-256 checksums of all 24 approved original illustrations.
+The [official artwork manifest](official-artwork.sha256) records the SHA-256 checksums of all 32 approved original illustrations.
+
+## The Secret of the Missing Seeds
+
+In Adventure 002, Fernwyn invites a little explorer to help solve a mystery in the Enchanted Gardens. The Curious Seed House holds the partly empty seed chest. The Trail of Tiny Footprints leads past stones and leaves to the Hollow of Hidden Treasures under an ancient oak. Woodland animals have been gathering food. Back in the Little Growing Room, Fernwyn plants some remaining seeds. Days pass before the Garden of New Beginnings shows some sprouts. These locations belong to the Enchanted Gardens and need no new estate markers.
+
+The seven investigations are Count the Seeds, Which Has More?, Find the Triangle, Finish the Pattern, The Woodland Mystery, Help a Seed Grow, and What Happens First? Fernwyn awards the Keeper of the Seeds certificate after all seven discoveries. The wildlife tracks are fictional, and the certificate’s botanical seal is ornamental.
+
+The approved illustrations are the [cover](../public/images/fernling-missing-seeds.png), [scroll invitation](../public/images/fernling-fernwyn-invitation.png), [Curious Seed House](../public/images/fernling-curious-seed-house.png), [Trail of Tiny Footprints](../public/images/fernling-trail-of-tiny-footprints.png), [Hollow of Hidden Treasures](../public/images/fernling-hollow-of-hidden-treasures.png), [Little Growing Room](../public/images/fernling-little-growing-room.png), [Garden of New Beginnings](../public/images/fernling-garden-of-new-beginnings.png), and [Keeper of the Seeds certificate](../public/images/fernling-keeper-of-the-seeds-certificate.png).

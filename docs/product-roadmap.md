@@ -28,6 +28,10 @@ The interactive Wyrmfern Estate map is open to visitors. From the Great Hall, vi
 
 The five guardian profiles, their Great Hall and school introductions, and the academy’s history and traditions are available to visitors. The Council of Guardians appears within the history page, and the Explorer’s Promise is available as voluntary reading. The Chronicle of Discoveries remains a future concept.
 
+## Phase IV-D · The Secret of the Missing Seeds
+
+Fernling School’s free adventure with Fernwyn is publicly available. It includes seven beginning-reader investigations, separate session progress, the Keeper of the Seeds certificate, an activity book, a bean-growing activity and a family guide. Suggested ages are 4–6 and the 10–15 minute estimate is pending validation with families. The adventure and all three resources appear in the public sitemap.
+
 ## Later direction
 
 Add adventure formats as reviewed content is ready. Explore illustrated stories, printable activities, and other formats as learning needs emerge. Validate homeschool families' needs, subject coverage, and the ability to sustain educational and editorial review before pursuing a comprehensive learning companion.

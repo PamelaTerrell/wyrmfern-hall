@@ -54,6 +54,16 @@ The [guardian catalog](../src/content/guardians.ts) defines stable guardian IDs 
 
 Both pages are server-rendered at `/guardians` and `/traditions`, with native links to guardian headings and no new client state, collection, or persistence. They use self-referencing production canonicals and `index, follow`, and appear in the thirteen-page public sitemap. Portrait delivery uses 480, 800 and 1086 pixel AVIFs. The council scene uses 480, 800, 1200 and 1671 pixels. Shared artwork preserves the aspect ratio and original PNG fallback. Below-the-fold portraits load lazily. Run `shasum -a 256 -c docs/official-artwork.sha256` to verify all 24 approved originals.
 
+## Phase IV-D · Missing Seeds
+
+Adventure 002 is authored in `src/content/adventures/missing-seeds.ts`. The Fernling shelf and Fernwyn’s profile link to the same route. The shared player displays one investigation per step for early readers. The first four chapters contain seven steps, and completion displays Chapter V and the certificate. The Sleeping Garden retains its chapter-based navigation and existing saved positions.
+
+Each adventure uses its own version 1 session record under `wyrmfern:adventure:<adventure-id>`. Missing Seeds uses the investigation ID as the saved position, plus the existing letter and completion positions. The validator checks the order in which discoveries unlock. The Fernling shelf reads that same validated record to show a continuation link. Counting interactions, choices, hints and the optional certificate name stay in memory. Replay clears only the current adventure record.
+
+The activity types cover exact counting, comparison, illustrated choice, repeated patterns and sequencing. Deterministic figures are shared by the player and printable activity book. The certificate reuses the shared print controls with the Fernling name-line geometry and an accessible transcript. The activity book, experiment and family guide use the shared resource layout. All four routes use self-referencing production canonicals and `index, follow`, and appear in the seventeen-page public sitemap.
+
+The [official artwork manifest](official-artwork.sha256) records all 32 original PNGs. Eight Fernling originals use their native aspect ratios and the established AVIF widths of 480, 800, 1200 and native width. The illustrated letter and certificate retain their lettering. The certificate prints the original PNG.
+
 ## Verification before release
 
 Run lint, TypeScript, and a production build. Use the production server to verify responsive artwork, passage entry with and without storage, direct Vault navigation, puzzles, explanations, hints, progress, completion, replay, and keyboard focus. Check route metadata, crawler directives, sitemap contents, and browser network activity. Document the hosting workflow once it is confirmed.

@@ -1,16 +1,28 @@
 "use client";
 
-import { useLayoutEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState, type Ref } from "react";
 import type { Investigation as Question } from "@/content/adventures";
+import { LearningActivity } from "./learning-activity";
+import { LearningIcon } from "./learning-figures";
+
+const shapeDescriptions: Record<string, string> = {
+  circle: "A curved edge with no corners",
+  triangle: "Three straight sides and three corners",
+  square: "Four equal straight sides and four corners",
+};
 
 export function Investigation({
   question,
   solved,
   onSolve,
+  earlyReader,
+  headingRef,
 }: {
   question: Question;
   solved: boolean;
   onSolve: () => void;
+  earlyReader?: boolean;
+  headingRef?: Ref<HTMLHeadingElement>;
 }) {
   const [choice, setChoice] = useState<number | null>(null);
   const [message, setMessage] = useState("");
@@ -28,7 +40,7 @@ export function Investigation({
   function checkAnswer() {
     if (solved) return;
     if (choice === null) {
-      setMessage("Choose one possibility to investigate.");
+      setMessage(earlyReader ? "Choose an answer first." : "Choose one possibility to investigate.");
       return;
     }
     if (choice !== correct) {
@@ -41,8 +53,9 @@ export function Investigation({
 
   return (
     <section className="adventure-investigation" aria-labelledby={`${id}-title`}>
-      <h3 id={`${id}-title`}>{title}</h3>
+      <h3 id={`${id}-title`} ref={headingRef} tabIndex={earlyReader ? -1 : undefined}>{title}</h3>
       <div>
+        {question.activity && question.activity.kind !== "sequence" && <LearningActivity activity={question.activity} solved={solved} />}
         <fieldset disabled={solved}>
           <legend>{question.question}</legend>
           <div className="adventure-choices">
@@ -55,14 +68,18 @@ export function Investigation({
                   checked={index === (solved ? correct : choice)}
                   onChange={() => { setChoice(index); setMessage(""); }}
                 />
+                {question.figures && <LearningIcon figure={question.figures[index]} />}
                 <span>{option}</span>
+                {question.figures && shapeDescriptions[question.figures[index]] && (
+                  <span className="sr-only">{shapeDescriptions[question.figures[index]]}</span>
+                )}
               </label>
             ))}
           </div>
         </fieldset>
         {!solved && (
           <div className="adventure-actions">
-            <button type="button" className="adventure-button" onClick={checkAnswer}>Check your reasoning</button>
+            <button type="button" className="adventure-button" onClick={checkAnswer}>{earlyReader ? "Check your answer" : "Check your reasoning"}</button>
             <button
               type="button"
               className="adventure-button adventure-secondary"
@@ -83,8 +100,10 @@ export function Investigation({
         </p>
         {solved && (
           <div className="adventure-success" ref={result} tabIndex={-1}>
-            <strong>Discovery illuminated!</strong>
+            <strong>{earlyReader ? "Discovery made!" : "Discovery illuminated!"}</strong>
             <p>{explanation}</p>
+            {question.activity?.kind === "sequence" && <LearningActivity activity={question.activity} solved />}
+            {question.expanded && <details><summary>For grown-ups</summary><p>{question.expanded}</p></details>}
           </div>
         )}
       </div>

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useLayoutEffect, useRef, useState } from "react";
 import { AcademyArtwork } from "@/components/academy/artwork";
 import type { Adventure, Chapter } from "@/content/adventures";
+import { adventureSteps } from "@/content/adventures/steps";
 import { Certificate } from "./certificate";
 import { Investigation } from "./investigation";
 import { restoreProgress, saveProgress, startProgress, type Progress } from "./progress";
@@ -31,12 +32,15 @@ export function AdventurePlayer({ adventure, path }: { adventure: Adventure; pat
   const [progress, setProgress] = useState<Progress | null>(null);
   const { stage, solved } = progress ?? startProgress;
   const heading = useRef<HTMLHeadingElement>(null);
-  const focusHeading = useRef(false);
-  const { introduction, chapters, completion, achievement } = adventure;
+  const questionHeading = useRef<HTMLHeadingElement>(null);
+  const focusHeading = useRef<"chapter" | "question" | null>(null);
+  const { introduction, chapters, completion, achievement, presentation } = adventure;
+  const steps = adventureSteps(adventure);
   const total = chapters.reduce((count, chapter) => count + chapter.investigations.length, 0);
-  const chapter = chapters[stage];
-  const readyToContinue = chapter?.investigations.every(({ id }) => solved.includes(id));
-  const complete = stage === chapters.length && solved.length === total;
+  const step = steps[stage];
+  const chapter = step?.chapter;
+  const readyToContinue = step?.investigations.every(({ id }) => solved.includes(id));
+  const complete = stage === steps.length && solved.length === total;
 
   useLayoutEffect(() => {
     // Read the browser snapshot after hydration so the server and initial client markup agree.
@@ -50,12 +54,12 @@ export function AdventurePlayer({ adventure, path }: { adventure: Adventure; pat
 
   useLayoutEffect(() => {
     if (!focusHeading.current) return;
-    heading.current?.focus();
-    focusHeading.current = false;
+    (focusHeading.current === "question" ? questionHeading : heading).current?.focus();
+    focusHeading.current = null;
   }, [stage]);
 
   function changeStage(next: number) {
-    focusHeading.current = true;
+    focusHeading.current = presentation && chapter && steps[next]?.chapter === chapter ? "question" : "chapter";
     setProgress((current) => ({ ...(current ?? startProgress), stage: next }));
   }
 
@@ -67,25 +71,25 @@ export function AdventurePlayer({ adventure, path }: { adventure: Adventure; pat
   }
 
   function replay() {
-    focusHeading.current = true;
+    focusHeading.current = "chapter";
     setProgress(startProgress);
   }
 
   return (
-    <article className="garden-adventure">
+    <article className={presentation ? "garden-adventure fernling-adventure" : "garden-adventure"}>
       <header className="adventure-mast">
         <div>
-          <p className="adventure-label">Lantern School · Adventure 001</p>
+          <p className="adventure-label">{presentation ? `${presentation.schoolLabel} · Adventure ${presentation.number}` : "Lantern School · Adventure 001"}</p>
           <h1>{adventure.title}</h1>
         </div>
         <p className="adventure-meta">{adventure.subject} · Ages {adventure.ages.join("–")} suggested · About {adventure.minutes.join("–")} minutes · {adventure.access}</p>
       </header>
 
       <section className="adventure-progress" aria-label="Investigation progress">
-        <p role="status" aria-atomic="true"><strong>{solved.length} of {total}</strong> investigation lanterns lit</p>
+        <p role="status" aria-atomic="true">{presentation && "Discoveries completed: "}<strong>{solved.length} of {total}</strong>{!presentation && " investigation lanterns lit"}</p>
         <ol aria-hidden="true">
           {Array.from({ length: total }, (_, index) => (
-            <li key={index} className={index < solved.length ? "adventure-lantern-lit" : undefined}>{index < solved.length ? "✦" : "◇"}</li>
+            <li key={index} className={index < solved.length ? "adventure-lantern-lit" : undefined}>{presentation ? <span className="fernling-seed-symbol" /> : index < solved.length ? "✦" : "◇"}</li>
           ))}
         </ol>
       </section>
@@ -94,21 +98,23 @@ export function AdventurePlayer({ adventure, path }: { adventure: Adventure; pat
         <>
           <div className="adventure-stage-lead">
             <header>
-              <p className="adventure-label">Woodland of Discovery</p>
+              <p className="adventure-label">{presentation?.location ?? "Woodland of Discovery"}</p>
               <h2 ref={heading} tabIndex={-1}>{introduction.title}</h2>
               {introduction.narrative.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
             </header>
             <AcademyArtwork artwork={introduction.artwork} kind="scene" sizes={sceneSizes} highPriority />
           </div>
           <section className="adventure-paper adventure-letter" aria-label="Letter from the Keeper">
-            <p className="adventure-label">From the Keeper of Lantern School</p>
+            <p className="adventure-label">{presentation?.letterFrom ?? "From the Keeper of Lantern School"}</p>
             <p className="adventure-letter-salutation">{introduction.salutation}</p>
             {introduction.letter.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+            {introduction.closing && <p>{introduction.closing}</p>}
             <p className="adventure-signature">{introduction.signature}</p>
             <p className="adventure-letter-motto">{introduction.motto}</p>
             <button type="button" className="adventure-button" onClick={() => changeStage(0)}>
-              {solved.length ? "Return to the investigation" : "Accept the Adventure"}
+              {solved.length ? "Return to the investigation" : presentation?.beginLabel ?? "Accept the Adventure"}
             </button>
+            {presentation && <p className="fernling-adult-note">A grown-up can read with you. Take your time and ask for a hint whenever you like.</p>}
           </section>
         </>
       )}
@@ -117,7 +123,7 @@ export function AdventurePlayer({ adventure, path }: { adventure: Adventure; pat
         <>
           <div className={`adventure-stage-lead${chapter.artwork ? "" : " adventure-stage-text"}`}>
             <header>
-              <p className="adventure-label">Chapter {stage + 1} of {chapters.length}</p>
+              <p className="adventure-label">Chapter {step.index + 1} of {chapters.length + (presentation ? 1 : 0)}</p>
               <h2 ref={heading} tabIndex={-1}>{chapter.title}</h2>
               {chapter.narrative.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
             </header>
@@ -139,14 +145,14 @@ export function AdventurePlayer({ adventure, path }: { adventure: Adventure; pat
                 )}
               </section>
             )}
-            <Journal chapters={chapters} solved={solved} open={stage === chapters.length - 1} />
-            {chapter.investigations.map((question) => (
-              <Investigation key={question.id} question={question} solved={solved.includes(question.id)} onSolve={() => illuminate(question.id)} />
+            {!presentation && <Journal chapters={chapters} solved={solved} open={stage === steps.length - 1} />}
+            {step.investigations.map((question) => (
+              <Investigation key={question.id} question={question} solved={solved.includes(question.id)} onSolve={() => illuminate(question.id)} earlyReader={Boolean(presentation)} headingRef={questionHeading} />
             ))}
-            {!readyToContinue && <p className="adventure-next-note">Complete the investigations in this chapter to continue.</p>}
+            {!readyToContinue && <p className="adventure-next-note">{presentation ? "Make this discovery to continue." : "Complete the investigations in this chapter to continue."}</p>}
             <div className="adventure-actions adventure-stage-actions">
               <button type="button" className="adventure-button adventure-secondary" onClick={() => changeStage(stage - 1)}>
-                {stage === 0 ? "Review the letter" : "Previous chapter"}
+                {stage === 0 ? "Review the letter" : presentation ? "Previous discovery" : "Previous chapter"}
               </button>
               <button
                 type="button"
@@ -154,7 +160,8 @@ export function AdventurePlayer({ adventure, path }: { adventure: Adventure; pat
                 disabled={!readyToContinue}
                 onClick={() => changeStage(stage + 1)}
               >
-                {stage === chapters.length - 1 ? "Reveal the Awakened Garden" : "Continue to the next chapter"}
+                {presentation ? stage === steps.length - 1 ? "Visit the Garden of New Beginnings" : "Continue" :
+                  stage === steps.length - 1 ? "Reveal the Awakened Garden" : "Continue to the next chapter"}
               </button>
             </div>
           </div>
@@ -165,7 +172,7 @@ export function AdventurePlayer({ adventure, path }: { adventure: Adventure; pat
         <>
           <div className="adventure-stage-lead">
             <header>
-              <p className="adventure-label">All seven lanterns are alight</p>
+              <p className="adventure-label">{presentation ? `Chapter ${chapters.length + 1} of ${chapters.length + 1}` : "All seven lanterns are alight"}</p>
               <h2 ref={heading} tabIndex={-1}>{completion.title}</h2>
               {completion.narrative.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
             </header>
@@ -173,9 +180,9 @@ export function AdventurePlayer({ adventure, path }: { adventure: Adventure; pat
           </div>
           <Certificate achievement={achievement} adventureTitle={adventure.title} />
           <div className="adventure-paper adventure-review">
-            <Journal chapters={chapters} solved={solved} open={false} />
+            {!presentation && <Journal chapters={chapters} solved={solved} open={false} />}
             <div className="adventure-actions">
-              <button type="button" className="adventure-button adventure-secondary" onClick={() => changeStage(chapters.length - 1)}>
+              <button type="button" className="adventure-button adventure-secondary" onClick={() => changeStage(steps.length - 1)}>
                 Review chapters
               </button>
               <button type="button" className="adventure-button" onClick={replay}>Replay adventure</button>

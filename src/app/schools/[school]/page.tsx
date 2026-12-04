@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import type { CSSProperties } from "react";
 import { AcademyArtwork } from "@/components/academy/artwork";
 import { AcademyFrame } from "@/components/academy/frame";
+import { AdventureEntry } from "@/components/adventure/adventure-entry";
 import { GuardianIntroduction } from "@/components/academy/guardian-introduction";
 import { publicPageMetadata } from "@/app/seo";
 import { findSchool, schools } from "@/content/schools";
@@ -90,7 +91,11 @@ export default async function SchoolPage({ params }: SchoolPageProps) {
                   <h3>{adventure.title}</h3>
                   <p>{adventure.description}</p>
                   <p>Suggested ages {adventure.ages.join("–")} · About {adventure.minutes.join("–")} minutes</p>
-                  <Link className="adventure-button" href={adventurePath(adventure)} prefetch={false}>Enter the Sleeping Garden adventure</Link>
+                  {adventure.presentation ? (
+                    <AdventureEntry adventure={adventure} path={adventurePath(adventure)} />
+                  ) : (
+                    <Link className="adventure-button" href={adventurePath(adventure)} prefetch={false}>Enter the Sleeping Garden adventure</Link>
+                  )}
                 </div>
               </div>
             ))}

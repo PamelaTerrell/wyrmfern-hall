@@ -106,3 +106,7 @@ Keep the approved map fully visible at its original aspect ratio. Use small gold
 ## Guardians and traditions
 
 Use the individual portraits as the definitive character references. Preserve the full 3:4 portrait frame, including horns, eyes, clothing, and signature objects. Use school accents for titles and rules within the established emerald and antique-gold palette. Preserve the final council illustration at its original aspect ratio so all five guardians and their individual table runners remain in view. The Great Hall and school pages use a compact guardian introduction after their main navigation and adventure links. The guardian pages use spacious editorial sections and the Explorer’s Promise uses a readable parchment inscription.
+
+## Beginning-reader adventures
+
+Keep the illustrated academy atmosphere and introduce one short question at a time. Use 48 CSS pixel controls where practical, native radio labels, a visible focus indicator and clear optional hints. Announce discovery counts in text and pair them with seed symbols. Give each counted item its own accessible control without adding duplicate counts. Use deterministic outlines and spoken or text equivalents for patterns, shapes and bean growth. Print the worksheets with dark outlines, generous writing space and light backgrounds. Place the certificate name above the rule measured on the original artwork.

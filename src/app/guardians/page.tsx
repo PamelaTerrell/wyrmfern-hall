@@ -2,6 +2,8 @@ import type { CSSProperties } from "react";
 import { publicPageMetadata } from "@/app/seo";
 import { AcademyArtwork } from "@/components/academy/artwork";
 import { AcademyFrame } from "@/components/academy/frame";
+import { adventurePath } from "@/content/adventures";
+import { missingSeeds } from "@/content/adventures/missing-seeds";
 import { councilArtwork, guardians, guardiansPath, traditionsPath } from "@/content/guardians";
 import "@/components/academy/guardian.css";
 
@@ -53,6 +55,11 @@ export default function GuardiansPage() {
                   <p>{guardian.philosophy}</p>
                 </section>
                 <a className="guardian-destination" href={guardian.destination.href}>{guardian.destination.label}</a>
+                {guardian.id === missingSeeds.guardianId && (
+                  <nav className="guardian-links" aria-label="Fernwyn’s adventure">
+                    <a href={adventurePath(missingSeeds)}>{missingSeeds.title}</a>
+                  </nav>
+                )}
               </div>
             </section>
           ))}

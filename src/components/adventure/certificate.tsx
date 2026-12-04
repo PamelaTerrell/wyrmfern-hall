@@ -10,7 +10,8 @@ export function Certificate({ achievement, adventureTitle }: { achievement: Adve
   const [notice, setNotice] = useState("");
   const certificate = useRef<HTMLDivElement>(null);
   const displayName = name.trim();
-  const nameSize = Math.min(3, 70 / Math.max(1, Array.from(displayName).length));
+  const line = achievement.nameLine;
+  const nameSize = Math.min(line?.scale ?? 3, (line ? 32 : 70) / Math.max(1, Array.from(displayName).length));
 
   async function printCertificate(blank: boolean) {
     const sheet = certificate.current;
@@ -64,14 +65,19 @@ export function Certificate({ achievement, adventureTitle }: { achievement: Adve
       <figure className="adventure-certificate-sheet" ref={certificate} aria-describedby="certificate-transcript">
         <AcademyArtwork artwork={achievement.artwork} kind="scene" sizes="(max-width: 52rem) 94vw, 50rem" originalForPrint />
         {displayName && (
-          <span className="adventure-certificate-name" style={{ fontSize: `${nameSize}cqw` }}>
+          <span className="adventure-certificate-name" aria-hidden="true" style={{
+            fontSize: `${nameSize}cqw`,
+            ...(line && { left: `${line.left}%`, width: `${line.width}%`, bottom: `${line.bottom}%` }),
+          }}>
             {displayName}
           </span>
         )}
         <figcaption id="certificate-transcript" className="sr-only">
-          {achievement.school}. Certificate of Achievement. Proudly recognizes the recipient with the distinguished title of {achievement.title},
-          for demonstrating curiosity, careful observation, scientific reasoning, and dedication in completing {adventureTitle}.
-          Curiosity lights the way.
+          {achievement.transcript ? achievement.transcript.replace("{name}", () => displayName || "the recipient") : (
+            <>{achievement.school}. Certificate of Achievement. Proudly recognizes {displayName || "the recipient"} with the distinguished title of {achievement.title},
+              for demonstrating curiosity, careful observation, scientific reasoning, and dedication in completing {adventureTitle}.
+              Curiosity lights the way.</>
+          )}
         </figcaption>
       </figure>
     </section>
