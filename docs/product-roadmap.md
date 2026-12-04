@@ -36,6 +36,12 @@ Fernling School’s free adventure with Fernwyn is publicly available. It includ
 
 Wyrmkeeper School’s free adventure with Thornevale is publicly available. It includes five chapters, eight investigations, gear and pendulum laboratories, private session progress, and the Keeper of Time certificate. The adventure, journal, supervised experiment and family guide appear in the public sitemap. Ages 10–12 are suggested and the 25–35 minute estimate remains pending family validation.
 
+## Phase IV-F · The Mystery of the Wandering Stars
+
+Astral School’s free adventure with Celestara is publicly available. Five chapters, ten investigations, two orbital laboratories, a private session record and the Keeper of the Stars certificate accompany a journal, an optional observation project and a family guide. Ages 13–16 are suggested, and the 35–45 minute estimate awaits family validation.
+
+The inaugural collection includes 48 original illustrations, four schools, five guardians, four adventures, 20 chapters, 32 investigations, 12 printable resources, and four achievement certificates. Four interactive laboratories are available, and the public sitemap contains 25 pages.
+
 ## Later direction
 
 Add adventure formats as reviewed content is ready. Explore illustrated stories, printable activities, and other formats as learning needs emerge. Validate homeschool families' needs, subject coverage, and the ability to sustain educational and editorial review before pursuing a comprehensive learning companion.

@@ -76,6 +76,20 @@ The version 1 session record follows the established schema. Only the adventure 
 
 The [artwork manifest](official-artwork.sha256) records all 40 original PNGs. The eight clockwork scenes use the shared artwork component with AVIF widths of 480, 800, 1200 and the native width. Their original PNGs remain the fallbacks, and the certificate uses its PNG for printing. Verify with `shasum -a 256 -c docs/official-artwork.sha256`.
 
+## Phase IV-F · The Mystery of the Wandering Stars
+
+Adventure 004 uses the shared catalog, school and guardian links, player, certificate, and print layout. Five chapters contain ten investigation steps. Celestara’s closing words follow the last investigation within Chapter V. Each of the four Astral routes has unique metadata, a self-referencing production canonical, and `index, follow`. All four routes appear in the twenty-five-page public sitemap.
+
+The [orbital math module](../src/content/adventures/orbital-math.ts) defines Earth and Mars reference periods and circular, coplanar motion. Both laboratories display positions computed from θ = θ₀ + 2πt/P, with time and period in days. They exaggerate rendered body diameters and use one scale for orbital distance. Starting positions are illustrative. Time-based playback is user initiated, pauses when hidden and resets on unmount. Static inspection is available independently of playback.
+
+The retrograde model puts Earth between the Sun and Mars on day zero. The Earth-to-Mars sightline comes from the difference of their position vectors. Longitude uses atan2(y,x). The angular rate uses the derivative (x·vᵧ − y·vₓ)/(x² + y²), converted to degrees per day. A rate within ±0.02° per day is labeled nearly stationary. Continuous longitude is unwrapped around adjacent samples for the chart. With the documented parameters the stationary transitions fall at approximately −36.36 and +36.36 days. The one-dimensional coplanar chart cannot show an actual two-dimensional sky loop.
+
+The version 1 session record remains limited to the position, completed investigation IDs and version under a separate Astral key. Lab parameters, answers, hints, observations, journal responses and certificate names remain outside storage and network requests. The optional night project uses paper and includes an indoor alternative. No location access is required.
+
+The [official artwork manifest](official-artwork.sha256) includes all 48 approved originals. Astral artwork uses 480, 800, 1200 and native-width AVIFs with original PNG fallbacks. The certificate prints the original PNG. Run `node --experimental-strip-types --test tests/*.test.mjs` and `shasum -a 256 -c docs/official-artwork.sha256`.
+
+Local verification covers the analytic rate against wrap-safe differences, direction changes at both stationary points, a synodic period of about 779.88 days, and frame-rate-independent elapsed time. Automated Chrome checks compare rendered positions, the sightline and chart marker with the numeric model. The checks exercise keyboard and touch controls, reduced motion, progress in all four adventures, and blocked storage and imagery. Captured network requests verify local delivery. Print verification uses browser PDFs in Letter and A4. Physical devices, printers, spoken screen readers, family timing and independent educational review remain open.
+
 ## Verification before release
 
 Run lint, TypeScript, and a production build. Use the production server to verify responsive artwork, passage entry with and without storage, direct Vault navigation, puzzles, explanations, hints, progress, completion, replay, and keyboard focus. Check route metadata, crawler directives, sitemap contents, and browser network activity. Document the hosting workflow once it is confirmed.

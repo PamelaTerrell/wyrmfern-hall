@@ -1,11 +1,12 @@
 import { sleepingGarden } from "./sleeping-garden";
 import { missingSeeds } from "./missing-seeds";
 import { ancientClock } from "./ancient-clock";
+import { wanderingStars } from "./wandering-stars";
 import type { Adventure } from "./types";
 
 export type { Adventure, Chapter, Investigation, ScienceDiagram } from "./types";
 
-const adventures = [sleepingGarden, missingSeeds, ancientClock];
+const adventures = [sleepingGarden, missingSeeds, ancientClock, wanderingStars];
 
 export function findAdventure(id: string) {
   return adventures.find((adventure) => adventure.id === id);

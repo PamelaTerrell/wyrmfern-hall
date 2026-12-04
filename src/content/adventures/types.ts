@@ -33,7 +33,7 @@ export type Chapter = {
   narrative: readonly string[];
   discovery?: readonly string[];
   diagram?: ScienceDiagram;
-  laboratory?: "gears" | "pendulums" | "evidence";
+  laboratory?: "gears" | "pendulums" | "evidence" | "planetary-orbits" | "retrograde" | "astral-observations" | "historical-models";
   vocabulary?: readonly Vocabulary[];
   evidence?: string;
   investigations: readonly Investigation[];
@@ -53,13 +53,14 @@ export type Adventure = {
   access: "Free";
   objectives: readonly string[];
   presentation?: {
-    theme?: "wyrmkeeper";
+    theme?: "wyrmkeeper" | "astral";
     schoolLabel: string;
     number: string;
     location: string;
     letterFrom: string;
     beginLabel: string;
     finishLabel?: string;
+    completionInLastChapter?: boolean;
   };
   cover: Artwork;
   introduction: {
@@ -71,11 +72,12 @@ export type Adventure = {
     signature: string;
     motto: string;
     closing?: string;
+    postscript?: string;
   };
   chapters: readonly Chapter[];
   completion: {
     title: string;
-    artwork: Artwork;
+    artwork?: Artwork;
     narrative: readonly string[];
   };
   achievement: {

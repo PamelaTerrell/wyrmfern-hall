@@ -5,6 +5,8 @@ import { useLayoutEffect, useRef, useState } from "react";
 import { AcademyArtwork } from "@/components/academy/artwork";
 import type { Adventure, Chapter } from "@/content/adventures";
 import { adventureSteps } from "@/content/adventures/steps";
+import { HistoricalModels, ObservationRecord } from "./astronomy-diagrams";
+import { PlanetaryOrbitLab, RetrogradeMotionLab } from "./astronomy-labs";
 import { Certificate } from "./certificate";
 import { ClockEvidence, GearLab, PendulumLab } from "./clockwork-labs";
 import { Investigation } from "./investigation";
@@ -12,7 +14,15 @@ import { restoreProgress, saveProgress, startProgress, type Progress } from "./p
 import { ScienceDiagram } from "./science-diagram";
 
 const sceneSizes = "(max-width: 54rem) 94vw, 48rem";
-const laboratories = { gears: GearLab, pendulums: PendulumLab, evidence: ClockEvidence };
+const laboratories = {
+  gears: GearLab,
+  pendulums: PendulumLab,
+  evidence: ClockEvidence,
+  "astral-observations": ObservationRecord,
+  "historical-models": HistoricalModels,
+  "planetary-orbits": PlanetaryOrbitLab,
+  retrograde: RetrogradeMotionLab,
+};
 
 function Journal({ chapters, solved, open }: { chapters: readonly Chapter[]; solved: string[]; open: boolean }) {
   const entries = chapters.filter((chapter) => chapter.evidence && chapter.investigations.every(({ id }) => solved.includes(id)));
@@ -37,9 +47,11 @@ export function AdventurePlayer({ adventure, path }: { adventure: Adventure; pat
   const questionHeading = useRef<HTMLHeadingElement>(null);
   const focusHeading = useRef<"chapter" | "question" | null>(null);
   const { introduction, chapters, completion, achievement, presentation } = adventure;
+  const earlyReader = Boolean(presentation) && !presentation?.theme;
   const wyrmkeeper = presentation?.theme === "wyrmkeeper";
-  const earlyReader = Boolean(presentation) && !wyrmkeeper;
-  const theme = presentation ? wyrmkeeper ? " wyrmkeeper-adventure" : " fernling-adventure" : "";
+  const theme = presentation ? ` ${presentation.theme ?? "fernling"}-adventure` : "";
+  const chapterCount = chapters.length + (presentation && !presentation.completionInLastChapter ? 1 : 0);
+  const completionArtwork = completion.artwork ?? (presentation?.completionInLastChapter ? chapters.at(-1)?.artwork : undefined);
   const steps = adventureSteps(adventure);
   const total = chapters.reduce((count, chapter) => count + chapter.investigations.length, 0);
   const step = steps[stage];
@@ -117,6 +129,7 @@ export function AdventurePlayer({ adventure, path }: { adventure: Adventure; pat
             {introduction.closing && <p>{introduction.closing}</p>}
             <p className="adventure-signature">{introduction.signature}</p>
             <p className="adventure-letter-motto">{introduction.motto}</p>
+            {introduction.postscript && <p>{introduction.postscript}</p>}
             <button type="button" className="adventure-button" onClick={() => changeStage(0)}>
               {solved.length ? "Return to the investigation" : presentation?.beginLabel ?? "Accept the Adventure"}
             </button>
@@ -129,7 +142,7 @@ export function AdventurePlayer({ adventure, path }: { adventure: Adventure; pat
         <>
           <div className={`adventure-stage-lead${chapter.artwork ? "" : " adventure-stage-text"}`}>
             <header>
-              <p className="adventure-label">Chapter {step.index + 1} of {chapters.length + (presentation ? 1 : 0)}</p>
+              <p className="adventure-label">Chapter {step.index + 1} of {chapterCount}</p>
               <h2 ref={heading} tabIndex={-1}>{chapter.title}</h2>
               {chapter.narrative.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
             </header>
@@ -177,13 +190,13 @@ export function AdventurePlayer({ adventure, path }: { adventure: Adventure; pat
 
       {complete && (
         <>
-          <div className="adventure-stage-lead">
+          <div className={`adventure-stage-lead${completionArtwork ? "" : " adventure-stage-text"}`}>
             <header>
-              <p className="adventure-label">{presentation ? `Chapter ${chapters.length + 1} of ${chapters.length + 1}` : "All seven lanterns are alight"}</p>
+              <p className="adventure-label">{presentation ? `Chapter ${chapterCount} of ${chapterCount}` : "All seven lanterns are alight"}</p>
               <h2 ref={heading} tabIndex={-1}>{completion.title}</h2>
               {completion.narrative.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
             </header>
-            <AcademyArtwork artwork={completion.artwork} kind="scene" sizes={sceneSizes} highPriority />
+            {completionArtwork && <AcademyArtwork artwork={completionArtwork} kind="scene" sizes={sceneSizes} highPriority />}
           </div>
           <Certificate achievement={achievement} adventureTitle={adventure.title} />
           <div className="adventure-paper adventure-review">

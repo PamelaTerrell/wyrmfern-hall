@@ -171,7 +171,7 @@ export const schools: readonly School[] = [
       "Scientific methodology and independent research",
       "Philosophy and the history of discovery",
     ],
-    adventureRefs: [],
+    adventureRefs: ["astral-wandering-stars"],
   },
 ];
 

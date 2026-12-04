@@ -218,7 +218,7 @@ The Council of Guardians is a fictional gathering of Aurevandor, Fernwyn, Emberw
 - **Letters from the Guardians** are authored, fictional correspondence within academy stories.
 - **The Honoring of Discoveries** celebrates learning, perseverance and curiosity at each explorer’s own pace.
 
-The [official artwork manifest](official-artwork.sha256) records the SHA-256 checksums of all 40 approved original illustrations.
+The [official artwork manifest](official-artwork.sha256) records the SHA-256 checksums of all 48 approved original illustrations, including the eight Astral originals.
 
 ## The Secret of the Missing Seeds
 
@@ -235,3 +235,20 @@ In Adventure 003, Thornevale, Keeper of Ancient Knowledge, invites an explorer t
 The eight investigations are The Missing Minutes, The Clockmaker’s Measurements, Which Way Will It Turn?, The Secret of the Gear Ratio, The Slower Pendulum, A Fair Experiment, The Missing Mechanism, and The Final Test. Thornevale recognizes the explorer as a Keeper of Time for their reasoning, curiosity and persistence. The clock and all associated chambers belong to the Grand Library, with no additional estate landmarks. The [official portrait](../public/images/guardian-thornevale.png) remains Thornevale’s authoritative reference. The warmer golden tones in the adventure cover are an approved artistic variation.
 
 The approved illustrations are the [cover](../public/images/wyrmkeeper-ancient-clock.png), [folio invitation](../public/images/wyrmkeeper-thornevale-invitation.png), [Silent Clock](../public/images/wyrmkeeper-silent-clock.png), [Chamber of Turning Gears](../public/images/wyrmkeeper-chamber-of-turning-gears.png), [Pendulum’s Secret](../public/images/wyrmkeeper-pendulums-secret.png), [Forgotten Clockmaker’s Workshop](../public/images/wyrmkeeper-forgotten-clockmakers-workshop.png), [Awakening of Time](../public/images/wyrmkeeper-awakening-of-time.png), and [Keeper of Time certificate](../public/images/wyrmkeeper-keeper-of-time-certificate.png).
+
+## The Mystery of the Wandering Stars
+
+In Adventure 004, Celestara invites an explorer to investigate Mars’s apparent reversal. The Unusual Heavens begins on the observation terrace. The Archive of Ancient Astronomers compares historical explanations. The Chamber of Celestial Motion houses the observatory’s orrery, and The Riddle of the Wandering Planet takes place in Celestara’s research chamber. In Beyond the Known, the explorer explains the evidence at dawn. Each space belongs to the Celestial Observatory.
+
+The explorer earns Keeper of the Stars after ten investigations through observation, mathematics, and scientific reasoning. Celestara’s [official guardian portrait](../public/images/guardian-celestara.png) remains authoritative. Illustrated sky positions, equations, instruments, charts and emblems belong to the fictional scenery. The separately labeled diagrams, recorded examples and calculated models carry the science.
+
+| Artwork | Approved PNG | Original dimensions |
+| --- | --- | --- |
+| 41 · Cover | [astral-wandering-stars.png](../public/images/astral-wandering-stars.png) | 1672 × 941 |
+| 42 · Invitation | [astral-celestara-invitation.png](../public/images/astral-celestara-invitation.png) | 1672 × 941 |
+| 43 · The Unusual Heavens | [astral-unusual-heavens.png](../public/images/astral-unusual-heavens.png) | 1672 × 941 |
+| 44 · The Archive of Ancient Astronomers | [astral-archive-of-ancient-astronomers.png](../public/images/astral-archive-of-ancient-astronomers.png) | 1671 × 941 |
+| 45 · The Chamber of Celestial Motion | [astral-chamber-of-celestial-motion.png](../public/images/astral-chamber-of-celestial-motion.png) | 1671 × 941 |
+| 46 · The Riddle of the Wandering Planet | [astral-riddle-of-the-wandering-planet.png](../public/images/astral-riddle-of-the-wandering-planet.png) | 1671 × 941 |
+| 47 · Beyond the Known | [astral-beyond-the-known.png](../public/images/astral-beyond-the-known.png) | 1671 × 941 |
+| 48 · Keeper of the Stars | [astral-keeper-of-the-stars-certificate.png](../public/images/astral-keeper-of-the-stars-certificate.png) | 1536 × 1024 |

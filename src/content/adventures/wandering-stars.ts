@@ -1,0 +1,222 @@
+import type { Artwork } from "@/content/schools";
+import type { Adventure } from "./types";
+
+function scene(stem: string, alt: string, width: number, height = 941): Artwork {
+  return { src: `/images/astral-${stem}.png`, width, height, alt };
+}
+
+export const wanderingStars: Adventure = {
+  id: "astral-wandering-stars",
+  slug: "the-mystery-of-the-wandering-stars",
+  school: "astral",
+  guardianId: "celestara",
+  title: "The Mystery of the Wandering Stars",
+  description: "Mars appears to reverse direction among the stars. Join Celestara at the Astral School observatory to investigate the evidence, model Earth and Mars, and explain what makes a planet seem to wander backward.",
+  ages: [13, 16],
+  minutes: [35, 45],
+  subject: "Astronomy, physics, mathematics and scientific reasoning",
+  supportingSubjects: ["History of science", "Data interpretation", "Mathematical modeling", "Frames of reference", "Evidence-based explanations"],
+  access: "Free",
+  objectives: [
+    "Distinguish recorded observations from the explanations that account for them.",
+    "Compare historical models and explain how evidence can justify revisions.",
+    "Use periods, orbital distance and Kepler’s third law with consistent units.",
+    "Use a changing sightline to explain apparent retrograde motion and identify the limits of a model.",
+  ],
+  presentation: {
+    theme: "astral",
+    schoolLabel: "Astral School",
+    number: "004",
+    location: "The Celestial Observatory",
+    letterFrom: "From Celestara, Keeper of Infinite Sky",
+    beginLabel: "Begin the investigation",
+    finishLabel: "Receive the Keeper of the Stars award",
+    completionInLastChapter: true,
+  },
+  cover: scene("wandering-stars", "Celestara holds an astronomy book under a star-filled observatory dome beside a brass telescope and orbital instruments.", 1672),
+  introduction: {
+    title: "Celestara’s invitation",
+    artwork: scene("celestara-invitation", "A parchment letter edged in sapphire and sealed with a wax star beside astronomical instruments and a lantern.", 1672),
+    narrative: [],
+    salutation: "Dear Seeker of the Infinite Sky,",
+    letter: [
+      "For centuries, our scholars have observed the extraordinary movements of the heavens.",
+      "Yet a curious discovery has emerged from our latest observations. One of the wandering lights appears to have reversed its journey among the stars.",
+      "Our ancient manuscripts offer intriguing explanations, but the heavens hold secrets that cannot be uncovered through imagination alone.",
+      "We shall need mathematics, careful observation, scientific reasoning and the courage to question what we think we know.",
+      "Join me within the Celestial Observatory. Together, we shall look beyond the familiar and discover something extraordinary.",
+    ],
+    closing: "Yours in discovery,",
+    signature: "Celestara",
+    motto: "Keeper of Infinite Sky",
+    postscript: "Beyond the known awaits discovery.",
+  },
+  chapters: [
+    {
+      id: "unusual-heavens",
+      title: "The Unusual Heavens",
+      artwork: scene("unusual-heavens", "Celestara on an observation terrace with a telescope and an open journal. The academy stands below the night sky.", 1672),
+      narrative: [
+        "On the observatory terrace, Celestara opens a record of the skies that earlier scholars began generations ago. Recent entries show Mars reversing its apparent direction among the stars.",
+        "Stars produce their own light through physical processes. Visible planets in our solar system chiefly shine by reflecting sunlight. The relative positions of distant background stars change very little over the weeks in these observations, although the stars do move.",
+        "“Let us begin with what we can measure. An explanation must account for the observations we record.”",
+      ],
+      laboratory: "astral-observations",
+      investigations: [
+        {
+          id: "wandering-light", title: "A Wandering Light",
+          question: "Which observation provides evidence that the object may be a planet?",
+          choices: ["Its light looks reddish in a single observation.", "Its position changes relative to the distant background stars over successive observations.", "Its light appears steadier than a nearby star on one night."],
+          correct: 1,
+          feedback: ["Color alone can be shared by many objects. What could you compare across several nights?", "", "Atmospheric conditions can affect twinkling. Look for evidence based on repeated comparisons."],
+          hints: ["Compare observations made on different nights.", "Notice what changes about the object relative to the background pattern."],
+          explanation: "A changing position relative to the distant background stars is consistent with a planet. Other bodies can also move against the background, so this evidence alone cannot uniquely identify the object.",
+        },
+        {
+          id: "reading-heavens", title: "Reading the Heavens",
+          question: "During which seven-day interval does the synthetic dataset first show decreasing apparent longitude?",
+          choices: ["Day 7 to day 14", "Day 21 to day 28", "Day 14 to day 21"], correct: 2,
+          feedback: ["Compare 115° with 117°. Does the later value rise or fall?", "This interval falls. Check the immediately preceding pair to see where the first decrease occurred.", ""],
+          hints: ["Read from earlier days to later days.", "Find the first pair where the second longitude is smaller than the first."],
+          explanation: "Longitude falls from 117° on day 14 to 116° on day 21. This is the first interval with decreasing longitude, so it shows westward apparent motion under the stated convention.",
+        },
+      ],
+    },
+    {
+      id: "archive", title: "The Archive of Ancient Astronomers",
+      artwork: scene("archive-of-ancient-astronomers", "Celestara studies illuminated manuscripts in an ancient library with decorative Earth-centered and Sun-centered models.", 1671),
+      narrative: [
+        "The archive preserves astronomical ideas developed across cultures and centuries. Observers recorded similar skies, but differed in the explanations they built and the evidence they could gather.",
+        "Ptolemy’s traditional Earth-centered astronomy combined circular motions, including epicycles, to model apparent reversals. Copernicus placed the Sun at the center of the planetary system. Relative orbital motion gives a natural explanation for outer planets’ apparent reversals in a Sun-centered model.",
+        "Galileo saw that Venus displays a full range of phases, including gibbous phases. That evidence conflicted with the traditional Ptolemaic arrangement. An Earth-centered model in which Venus orbits the Sun, such as Tycho Brahe’s, could still account for those phases.",
+        "Kepler described elliptical planetary orbits. Newton used gravity and laws of motion to explain how bodies orbit. Models changed as measurements improved and as new explanations could be tested.",
+      ],
+      laboratory: "historical-models",
+      investigations: [
+        {
+          id: "models-universe", title: "Models of the Universe",
+          question: "What distinguishes a heliocentric model from a traditional geocentric model?",
+          choices: ["It places the Sun at the center of the planetary system rather than Earth.", "It keeps Earth at the center but gives the planets elliptical paths.", "It places the Sun at the center of the entire universe."], correct: 0,
+          feedback: ["", "The shape of an orbit is a separate question. Compare which body occupies the center.", "The name describes the arrangement of the planetary system. Consider the scale of the claim."],
+          hints: ["Look at the labeled centers in the two diagrams.", "Heliocentric refers to the Sun, and geocentric refers to Earth."],
+          explanation: "A heliocentric model centers the planetary system on the Sun rather than Earth. The Sun is not the center of the universe. In the solar system, bodies move around their shared center of mass, which lies near the Sun.",
+        },
+        {
+          id: "evidence-explanation", title: "Evidence and Explanation",
+          question: "What is the most scientifically responsible response when reliable new observations conflict with an existing model?",
+          choices: ["Keep the model and set aside measurements it cannot explain.", "Reexamine the evidence and revise or replace the model when justified.", "Abandon every part of the model immediately and adopt the newest explanation."], correct: 1,
+          feedback: ["A useful model should account for the observations. What could you do to test the discrepancy?", "", "New evidence can expose a limit without overturning every successful prediction. What should come before replacement?"],
+          hints: ["Check how the measurements were made and whether the result can be repeated.", "Compare what each model predicts before deciding what needs to change."],
+          explanation: "Reexamine the evidence, compare predictions and revise or replace the model where justified. Scientific models must account for observations and remain open to testing and improvement.",
+        },
+      ],
+    },
+    {
+      id: "celestial-motion", title: "The Chamber of Celestial Motion",
+      artwork: scene("chamber-of-celestial-motion", "Celestara overlooks a monumental orrery with planetary spheres and gears from a circular balcony.", 1671),
+      narrative: [
+        "An orrery fills a chamber under the observatory dome. Celestara invites you to set aside its decorative scale and compare two known planetary periods.",
+        "A period is the time for one orbit. A semimajor axis describes an ellipse’s size. Earth’s semimajor axis and period are about 1 AU and 365.25 days. Mars’s are about 1.524 AU and 687 days.",
+        "An astronomical unit is close to the average Earth–Sun distance. Its modern definition is exactly 149,597,870,700 meters. The laboratory uses circular orbits for clarity. Actual planetary orbits are elliptical.",
+        "For planets orbiting the same dominant solar mass, the relation is approximately P² = a³ when P is in Earth years and the semimajor axis a is in AU. It describes how period grows with orbital size.",
+      ],
+      laboratory: "planetary-orbits",
+      investigations: [
+        {
+          id: "orbital-race", title: "The Orbital Race",
+          question: "Which planet completes an orbit around the Sun first?",
+          choices: ["Mars", "Both complete their first orbit together.", "Earth"], correct: 2,
+          feedback: ["Compare the periods in days. Which planet needs fewer days?", "Starting together does not determine when each finishes. Check the listed periods.", ""],
+          hints: ["An orbital period gives the time to finish one turn.", "Find the smaller of the two periods."],
+          explanation: "Earth’s orbital period is approximately 365.25 days. Mars needs approximately 687 days, so Earth completes its first orbit sooner.",
+        },
+        {
+          id: "martian-year", title: "Measuring a Martian Year",
+          question: "Approximately how many Earth years does Mars take to complete one orbit?",
+          choices: ["0.53 Earth years", "1.88 Earth years", "687 Earth years"], correct: 1,
+          feedback: ["That is close to the inverse comparison. Which number is the total time in days to be converted?", "", "687 measures Earth days. Divide by the number of days in one Earth year."],
+          hints: ["One Earth year is close to 365.25 days.", "Ask how many groups of 365.25 days fit into 687 days."],
+          explanation: "687 days ÷ 365.25 days per Earth year ≈ 1.88 Earth years.",
+        },
+        {
+          id: "keplers-secret", title: "Kepler’s Mathematical Secret",
+          question: "Using the simplified solar-system relation, what is the approximate orbital period for a semimajor axis of 4 AU?",
+          choices: ["8 Earth years", "16 Earth years", "64 Earth years"], correct: 0,
+          feedback: ["", "Square and cube have different roles here. The distance is cubed before finding the period.", "That calculation gives the period squared. Take one more step to find the period."],
+          hints: ["Substitute 4 for a in P² = a³.", "The time is positive. Which positive number gives 64 when squared?"],
+          explanation: "P² = 4³ = 64. The positive square root is P = 8 Earth years. This numerical form uses AU and Earth years for planets orbiting a dominant mass like the Sun.",
+        },
+      ],
+    },
+    {
+      id: "wandering-planet", title: "The Riddle of the Wandering Planet",
+      artwork: scene("riddle-of-the-wandering-planet", "Celestara compares observations and orbital instruments in a research chamber with maps and an open investigation journal.", 1671),
+      narrative: [
+        "Celestara compares the observation record with the model. Earth completes its orbit faster than Mars. As Earth overtakes it, our sightline through Mars changes against the distant background stars.",
+        "From a moving vehicle, a slower vehicle that you pass can seem to drift backward even as it continues forward. The analogy illustrates a change of viewpoint. In astronomy, two curved orbits determine the changing sightline.",
+        "Around opposition, the model’s apparent longitude decreases for a time. This is apparent retrograde motion. Track the rate and sightline while both planets continue around the Sun.",
+      ],
+      laboratory: "retrograde",
+      investigations: [
+        {
+          id: "changing-perspective", title: "The Changing Perspective",
+          question: "Why can Mars appear to move backward against the background stars?",
+          choices: ["Mars reverses its orbit for a short time near Earth.", "The background stars sweep past Mars as a group.", "Earth’s faster orbital motion changes our viewing direction as Earth overtakes Mars."], correct: 2,
+          feedback: ["Watch the planet in the Sun-centered view while its apparent longitude decreases.", "Compare the direction of the Earth-to-Mars line at several times. The background is used as a reference.", ""],
+          hints: ["Compare the two views at one selected day.", "Think about what happens to the sightline as the faster planet passes the slower planet."],
+          explanation: "The reversal comes from changing relative positions and viewing geometry. Earth overtakes Mars, changing the sightline against the distant background even as both planets move forward around the Sun.",
+        },
+        {
+          id: "appearance-reality", title: "Appearance and Reality",
+          question: "During apparent retrograde motion, what happens to Mars’s actual orbital direction in this model?",
+          choices: ["It reverses around the Sun.", "It continues orbiting the Sun in the same direction.", "It stops moving around the Sun at each stationary point."], correct: 1,
+          feedback: ["Follow Mars’s position in the Sun-centered view at successive days.", "", "Stationary refers to the rate of apparent longitude from Earth. Check Mars’s motion around the Sun."],
+          hints: ["Identify which view centers on Earth and which centers on the Sun.", "Step forward around a stationary point and compare the position of Mars in the Sun-centered view."],
+          explanation: "Mars continues around the Sun in the same direction. The change of direction concerns its apparent angular motion from Earth, a different frame of reference.",
+        },
+      ],
+    },
+    {
+      id: "beyond-known", title: "Beyond the Known",
+      artwork: scene("beyond-the-known", "At dawn, Celestara looks from the terrace across Wyrmfern Hall beside a completed journal and telescope as a shooting star crosses the sky.", 1671),
+      narrative: [
+        "The investigation journal now holds observations, comparisons of historical models, orbital calculations and laboratory evidence.",
+        "Celestara asks you to put the pieces together. Which explanation accounts for the reversal, and how far can the evidence support it?",
+      ],
+      investigations: [
+        {
+          id: "astronomers-conclusion", title: "The Astronomer’s Conclusion",
+          question: "Which conclusion is best supported by the observations and orbital model?",
+          choices: ["Relative orbital motion and the changing Earth-to-Mars sightline explain the apparent reversal.", "The model establishes the exact location and path of every planet in the real night sky.", "The observed reversal means an outside force turns Mars around each time Earth passes."], correct: 0,
+          feedback: ["", "The laboratory simplifies the orbits and uses illustrative starting positions. What narrower conclusion does it support?", "In the model, Mars keeps moving in the same direction. Look for a mechanism that explains the change without a physical reversal."],
+          hints: ["Compare what the model explains with what it leaves out.", "Use the relation between the two moving planets and the changing sightline."],
+          explanation: "Relative orbital motion changes the Earth-to-Mars sightline and explains the apparent reversal. The simplified model demonstrates a mechanism consistent with the observations. Its success here leaves details of real planetary paths and other astronomical questions open to further testing.",
+        },
+      ],
+    },
+  ],
+  completion: {
+    title: "Beyond the Known",
+    narrative: [
+      "Look beyond the horizon, extraordinary explorer.",
+      "What once appeared to be a mystery of the heavens has revealed itself through observation, mathematics and careful reasoning.",
+      "You have discovered that appearances can be misleading, that perspective matters, and that even our most cherished explanations must be willing to change when new evidence emerges.",
+      "Never lose your curiosity. The universe is filled with questions awaiting minds such as yours.",
+      "It is my distinguished pleasure to honor you as a Keeper of the Stars.",
+      "Beyond the known awaits discovery.",
+    ],
+  },
+  achievement: {
+    title: "Keeper of the Stars",
+    school: "Astral School",
+    artwork: scene("keeper-of-the-stars-certificate", "Astral certificate with Celestara, a telescope, a celestial globe and a star achievement seal.", 1536, 1024),
+    text: ["You completed ten investigations and explained a reversal in the sky through observation, mathematics and scientific reasoning.", "This certificate celebrates a fictional academy achievement."],
+    transcript: "Wyrmfern Hall. Astral School. Certificate of Discovery. Keeper of the Stars. Proudly presented to {name} for completing The Mystery of the Wandering Stars. In recognition of scientific reasoning, mathematical insight, astronomical curiosity and the courageous pursuit of knowledge. Celestara. Keeper of Infinite Sky. Beyond the known awaits discovery.",
+    nameLine: { left: 27.5, width: 43.5, bottom: 53.55, scale: 2.45 },
+  },
+  resources: [
+    { slug: "journal", label: "Celestial Investigator’s Journal" },
+    { slug: "observation-project", label: "Night Sky Observation Project" },
+    { slug: "family-guide", label: "Astral Family Learning Guide" },
+  ],
+};

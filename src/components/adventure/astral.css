@@ -1,0 +1,93 @@
+.astral-preview {
+  position: relative;
+  isolation: isolate;
+}
+
+.astral-preview::before {
+  position: absolute;
+  inset: -1.5rem -.65rem 0;
+  z-index: -1;
+  border-radius: 1rem;
+  background: radial-gradient(ellipse at 16% 0%, #233b66, #131e39 52%, #101a28);
+  content: "";
+}
+
+.astral-preview :is(.garden-adventure, .adventure-print-resource) {
+  --garden-gold: #f0cd8c;
+  --garden-line: #8e9fba;
+  --garden-paper: #fbf1df;
+  --garden-ink: #1b2d44;
+}
+
+.astral-adventure :is(.adventure-meta, .adventure-session-note) { color: #e3ecf7; }
+.astral-adventure .adventure-progress ol { flex-wrap: wrap; }
+.astral-adventure .adventure-progress li { background: #172945; color: #e2e8f0; }
+.astral-adventure .adventure-progress .adventure-lantern-lit { background: #51452f; color: #ffdf94; }
+.astral-adventure .adventure-actions .adventure-button:not(.adventure-secondary),
+.astral-lab .adventure-button:not(.adventure-secondary) { color: #fff5df; background: #223d63; }
+.astral-adventure .adventure-stage-lead picture { box-shadow: 0 .8rem 2rem #080d20a8; }
+.astral-adventure .adventure-certificate-name { color: #172945; }
+.astral-navigation { margin-block: 1.9rem; }
+.astral-navigation a, .astral-resource a { text-decoration: underline; text-underline-offset: .2em; }
+
+.astral-study {
+  padding: clamp(.75rem, 3vw, 1.5rem);
+  margin-bottom: 1.4rem;
+  border: 1px solid #8394af;
+  border-radius: .4rem;
+  background: #f8fbff;
+}
+.astral-study h3 { margin: 0 0 .55rem; }
+.astral-study summary { min-height: 2.75rem; padding: .45rem .2rem; cursor: pointer; }
+.astral-perspectives { display: grid; align-items: start; gap: .9rem; }
+.astral-figure { margin: .75rem 0; min-width: 0; }
+.astral-figure figcaption { font-size: .95rem; }
+.astral-orbits, .astral-models, .astral-chart {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-inline: auto;
+  color: #203656;
+}
+.astral-orbits { max-width: 20rem; }
+.astral-models, .astral-chart { max-width: 31rem; }
+.astral-controls { display: flex; flex-wrap: wrap; gap: .5rem; margin-block: .8rem; }
+.astral-controls button { min-height: 2.8rem; }
+.astral-controls button:disabled { opacity: 1; background: #e6e8ef !important; color: #445266 !important; }
+.astral-range { display: grid; gap: .15rem; font-weight: 700; }
+.astral-range input { width: 100%; min-height: 2.8rem; accent-color: #2a456d; }
+.astral-range input:focus-visible { outline: 3px solid #3a5b95; outline-offset: 3px; }
+.astral-readouts { display: grid; gap: .5rem; grid-template-columns: repeat(auto-fit,minmax(min(100%,12rem),1fr)); }
+.astral-readouts > div { padding: .45rem .65rem; min-width: 0; border: 1px solid #97a5bd; border-radius: .3rem; }
+.astral-readouts dd { margin: 0; font-variant-numeric: tabular-nums; }
+.astral-table-wrap { width: 100%; overflow: auto; margin-block: .75rem; }
+.astral-table-wrap:focus-visible { outline: 3px solid #3a5b95; outline-offset: 2px; }
+.astral-preview table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.astral-preview caption { text-align: left; font-weight: 700; padding-bottom: .3rem; }
+.astral-preview :is(th,td) { padding: .42rem; border: 1px solid #91a0b8; text-align: left; }
+.astral-resource section { margin-block: 1.45rem; }
+.astral-writing { min-height: 3.15rem; border-bottom: 1px solid #8394af; }
+.astral-prompt { margin-bottom: 1rem; }
+.astral-worksheet td { height: 3.1rem; }
+.astral-worksheet td:first-child { min-width: 5rem; }
+.astral-glossary { display: grid; gap: .5rem 1rem; grid-template-columns: repeat(auto-fit,minmax(min(100%,15rem),1fr)); }
+.astral-glossary dd { margin: 0; }
+
+@media (min-width: 47rem) {
+  .astral-perspectives { grid-template-columns: minmax(0,.85fr) minmax(0,1.15fr); }
+}
+
+@media print {
+  .astral-preview::before { content: none; }
+  .astral-resource .astral-print-start { break-before: page; }
+  .astral-resource :is(.astral-prompt, table, figure, .astral-glossary > div) { break-inside: avoid; }
+  .astral-resource .astral-study { padding: .15rem; border: 0; background: #fff; }
+  .astral-resource .astral-table-wrap { overflow: visible; }
+  .astral-resource :is(th,td) { padding: .24rem; border-color: #555; }
+  .astral-resource .astral-chart { max-width: 4.2in; }
+  .astral-resource .astral-orbits { max-width: 2.45in; }
+  .astral-resource .astral-perspectives { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .astral-resource .astral-perspectives h3 { font-size: 12pt; }
+  .astral-resource :is(.astral-orbits,.astral-models,.astral-chart) { color: #222; }
+  .astral-writing { border-color: #555; }
+}

@@ -46,3 +46,16 @@ Adventure 003 uses flexible ages 10–12 and a 25–35 minute estimate pending f
 - The [Department for Education’s mathematics programmes of study](https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study) informed practice with analog time and conversions between seconds, minutes and hours.
 
 The stopped clock reading and the final test are evidence with limited scope. The final test checks the intended gear relationship, and the story leaves system checks to the fictional clockkeeper. Model accuracy, readability and age guidance can be evaluated further in family testing. This desk review makes no accreditation claim.
+
+### Wandering Stars desk review
+
+Adventure 004 uses flexible ages 13–16 and an estimated 35–45 minutes pending family playthroughs. Ten investigations practice interpretation of synthetic observations, comparison of scientific explanations, period and distance calculations, and evidence-based reasoning about frames of reference. The Astral diagrams distinguish known orbital references, invented observations, and calculated model values. Each laboratory can be explored with the animation off.
+
+- The [NASA Mars Fact Sheet](https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html) supports the semimajor axes, sidereal periods and the roughly 780-day synodic comparison.
+- [IAU 2012 Resolution B2](https://syrte.obspm.fr/IAU_resolutions/IAUResol_2012.html) supplies the exact 149,597,870,700-meter definition of the AU.
+- [OpenStax Ancient Astronomy](https://openstax.org/books/astronomy-2e/pages/2-2-ancient-astronomy) covers observing traditions across cultures, Ptolemy’s epicycles and the relative-motion explanation for outer planets.
+- [OpenStax The Birth of Modern Astronomy](https://openstax.org/books/astronomy-2e/pages/2-4-the-birth-of-modern-astronomy) and [UNLV’s Phases of Venus](https://www.physics.unlv.edu/~jeffery/astro/ptolemy/venus_phases.html) support the historic geometry and the distinction between refuting the traditional Ptolemaic arrangement and excluding other Earth-centered models.
+- [OpenStax Laws of Planetary Motion](https://openstax.org/books/astronomy-2e/pages/3-1-the-laws-of-planetary-motion) and [Newton’s Universal Law of Gravitation](https://openstax.org/books/astronomy-2e/pages/3-3-newtons-universal-law-of-gravitation) cover elliptical orbits, the third-law calculation and the role of gravity.
+- [NASA Eclipse Viewing Safety](https://science.nasa.gov/eclipses/safety/) supports warnings against direct solar exposure and pointing optics at the Sun. The night project requires adult supervision outdoors, safe familiar terrain, and stopping when conditions are unsafe. Its full indoor alternative uses labeled model observations without equipment or location information.
+
+The circular and coplanar model demonstrates a mechanism consistent with apparent retrograde motion. It leaves actual sky prediction, orbital inclination, and complete explanations for the broader evidence to more detailed models. Family timing and independent educational review remain open.
