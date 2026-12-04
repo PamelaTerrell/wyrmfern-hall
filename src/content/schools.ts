@@ -5,7 +5,7 @@ export type Artwork = {
   alt: string;
 };
 
-type SchoolId = "fernling" | "lantern" | "wyrmkeeper" | "astral";
+export type SchoolId = "fernling" | "lantern" | "wyrmkeeper" | "astral";
 
 type School = {
   id: SchoolId;

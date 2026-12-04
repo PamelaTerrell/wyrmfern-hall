@@ -168,7 +168,7 @@ The illustrated sky is artistic fantasy. Use accurate astronomical and scientifi
 
 ## Proposed world elements
 
-The world may grow to include original characters, dragons, libraries, gardens, observatories, secret passages, educational quests, achievements, printable resources, and illustrated stories. Permanent character identities, mythology, school histories, and how fictional magic works remain open for approval.
+The world may grow to include more original characters, dragons, libraries, gardens, observatories, secret passages, educational quests, achievements, printable resources, and illustrated stories. Broader mythology, detailed school histories, and how fictional magic works remain open for approval.
 
 ## The Mystery of the Sleeping Garden
 
@@ -181,3 +181,41 @@ The official estate map is the owner-selected sunset illustration at `public/ima
 The Forgotten Tower stands farther back at upper right. Silvermere fills the lower part of the map beneath Moonstone Bridge, the broad foreground crossing. The Forgotten Ruins lie among the old stone structures at lower left. These four landmarks await future discovery.
 
 The Sleeping Garden, Ancient Waterworks, and Botanical Research Station belong to Lantern School's Woodland of Discovery. The Lantern Vault remains an unmarked secret. The estate map establishes a storybook view of the grounds. The individual school illustrations show the environments in closer detail.
+
+## The five guardians
+
+The [guardian catalog](../src/content/guardians.ts) is the source for the five guardians’ histories, titles, personalities, welcome messages, and educational philosophies. The individual portraits are the authoritative visual references.
+
+| Guardian and portrait | Official and honorary titles | Residence and visual identity |
+| --- | --- | --- |
+| [Aurevandor](../public/images/guardian-aurevandor.png) | The Grand Keeper of Wyrmfern Hall · Guardian of the Everlasting Lantern | The Great Hall. Ancient golden dragon with emerald eyes, sweeping horns, golden wings, an embroidered emerald cloak and ornate golden medallion. |
+| [Fernwyn](../public/images/guardian-fernwyn.png) | Guardian of Fernling School · Keeper of Little Wonders | The Enchanted Gardens. Emerald scales, amber eyes, golden horns, a botanical cloak, floral details and a leaf-inspired medallion. Spring green, emerald, cream and gold. |
+| [Emberwick](../public/images/guardian-emberwick.png) | Guardian of Lantern School · Keeper of Curious Paths | The Woodland of Discovery. Copper scales, blue eyes, swept-back horns, brass goggles, explorer’s cloak, compass medallion and magnifying glass. Copper, amber and bronze. |
+| [Thornevale](../public/images/guardian-thornevale.png) | Guardian of Wyrmkeeper School · Keeper of Ancient Knowledge | The Grand Library. Burgundy scales, violet eyes, golden horn ornaments, spectacles, scholarly robes and an open-book medallion. Burgundy, bronze and antique gold. |
+| [Celestara](../public/images/guardian-celestara.png) | Guardian of Astral School · Keeper of the Infinite Sky | The Celestial Observatory. Sapphire and silver scales, luminous blue eyes, sweeping horns, celestial wings, gold star ornaments and constellation embroidery. Sapphire, indigo, silver and antique gold. |
+
+### Signature expressions
+
+- **Aurevandor** — “Knowledge is the treasure that grows whenever it is shared.”
+- **Fernwyn** — “Even the smallest seed holds the promise of something extraordinary.”
+- **Emberwick** — “Every great discovery begins with a little curiosity.” He also says, “What an excellent question. Shall we investigate?”
+- **Thornevale** — “The greatest mysteries yield to those who dare to think differently.”
+- **Celestara** — “Beyond every answer lies another extraordinary question.”
+
+Use each individual portrait to guide future artwork. The approved [Council of Guardians illustration](../public/images/council-of-guardians.png) shows Aurevandor with golden scales, emerald eyes, sweeping golden wings and a gold-embroidered emerald cloak. All five guardians sit distinctly in the ornate chamber, with an individually themed runner for each guardian. The runners, banners, medallions and table map are decorative. The official crests and estate map retain their established roles.
+
+### Founding and council
+
+Before the four schools opened, Aurevandor traveled widely collecting manuscripts, stories, discoveries, and unanswered questions. His belief that knowledge grows when shared inspired the founding of Wyrmfern Hall as a sanctuary for curious minds. The four schools share the responsibility of encouraging curiosity and helping learners grow.
+
+The Council of Guardians is a fictional gathering of Aurevandor, Fernwyn, Emberwick, Thornevale and Celestara. They preserve knowledge and encourage discovery. The council appears in the history and traditions page. Its depiction establishes a gathering, with no council chamber route planned for this phase. The unnamed characters in the Sleeping Garden retain their existing identities.
+
+### Academy traditions
+
+- **The Everlasting Lantern** symbolizes knowledge passed between generations. Its light belongs to every explorer.
+- **The Explorer’s Promise** is a voluntary inscription about wonder, curiosity, courage, learning from mistakes, kindness, and lifelong learning. Its [full approved text](../src/content/traditions.ts) appears on the traditions page for anyone who wishes to read it.
+- **The Chronicle of Discoveries** is a future concept for a personal collection of discoveries and accomplishments. The current phase contains only its description.
+- **Letters from the Guardians** are authored, fictional correspondence within academy stories.
+- **The Honoring of Discoveries** celebrates learning, perseverance and curiosity at each explorer’s own pace.
+
+The [official artwork manifest](official-artwork.sha256) records the SHA-256 checksums of all 24 approved original illustrations.

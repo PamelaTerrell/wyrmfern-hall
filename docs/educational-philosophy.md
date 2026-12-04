@@ -11,6 +11,8 @@ Wyrmfern Hall invites children to explore, discover, read, reason, solve problem
 
 Sleeping Garden uses the current tab’s session storage only for the adventure position and completed investigation IDs. Progress stays in the browser. Certificate names are optional and cleared on refresh or replay. Names, journal responses, and answer selections are never saved in progress storage or sent to a server.
 
+The guardians are fictional educational characters who model curiosity, kindness, reasoning, and the willingness to revise an idea. Their words are authored story content. Future letters should appear as part of the story, with no private channels, requests for secrecy, personal data collection, monitoring, or evaluation by a character. Keep fictional lore distinct from factual instruction. The Explorer’s Promise is voluntary reading with no signature, acceptance, or effect on access. The Chronicle of Discoveries is a future concept, with no progress aggregation in this phase.
+
 Lantern School's first pilot is The Mystery of the Sleeping Garden. The free public adventure includes a family guide and two printable activities. Its content received a science and reading-level desk review. Learner timing and independent expert review remain open.
 
 ### Sleeping Garden desk review

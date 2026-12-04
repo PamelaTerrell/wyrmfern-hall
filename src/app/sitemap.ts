@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { adventurePath } from "@/content/adventures";
 import { sleepingGarden } from "@/content/adventures/sleeping-garden";
 import { estateMapPath } from "@/content/estate";
+import { guardiansPath, traditionsPath } from "@/content/guardians";
 import { schools } from "@/content/schools";
 import { siteOrigin } from "./seo";
 
@@ -15,6 +16,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     garden,
     ...sleepingGarden.resources.map(({ slug }) => `${garden}/${slug}`),
     estateMapPath,
+    guardiansPath,
+    traditionsPath,
   ];
   return paths.map((path) => ({ url: new URL(path, siteOrigin).href }));
 }

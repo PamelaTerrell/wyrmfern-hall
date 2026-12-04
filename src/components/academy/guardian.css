@@ -1,0 +1,261 @@
+.guardian-editorial,
+.guardian-introduction {
+  overflow-wrap: anywhere;
+}
+
+.guardian-hero,
+.guardian-profile,
+.guardian-introduction,
+.traditions-founding {
+  display: grid;
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+}
+
+.guardian-editorial h1 {
+  max-width: 19ch;
+  font-size: clamp(2.45rem, 5.7vw, 5.15rem);
+  line-height: 1.06;
+  text-wrap: balance;
+}
+
+.guardian-subtitle {
+  margin-block-start: .7rem;
+  color: var(--academy-gold);
+  font: italic clamp(1.15rem, 2vw, 1.5rem)/1.45 Georgia, "Times New Roman", serif;
+}
+
+.guardian-prose,
+.traditions-council > p {
+  max-width: 64ch;
+  color: var(--academy-muted);
+  line-height: 1.7;
+}
+
+.guardian-prose { margin-block-start: 1rem; }
+.guardian-prose p + p { margin-block-start: .75rem; }
+
+.guardian-editorial picture,
+.guardian-introduction picture {
+  border: 1px solid var(--academy-line);
+  box-shadow: 0 .8rem 2rem #04151082;
+}
+
+.guardian-links {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: clamp(.85rem, 2.5vw, 1.5rem);
+  row-gap: .3rem;
+}
+
+.guardian-links a,
+.guardian-destination {
+  display: inline-flex;
+  min-block-size: 2.875rem;
+  align-items: center;
+  color: var(--academy-gold);
+  text-decoration: underline;
+  text-underline-offset: .24em;
+}
+
+.guardian-links a:hover,
+.guardian-destination:hover { color: #fff0cc; }
+
+.guardian-index {
+  margin-block-start: clamp(1.5rem, 4vw, 2.75rem);
+  border-block: 1px solid var(--academy-line);
+}
+
+.guardian-profile {
+  --guardian-accent: var(--academy-gold);
+  row-gap: 1rem;
+  padding-block: clamp(2rem, 6vw, 4.25rem);
+  border-block-end: 1px solid var(--academy-line);
+}
+
+.guardian-profile-portrait,
+.traditions-founding > picture {
+  inline-size: min(100%, 25rem);
+  margin-inline: auto;
+}
+
+.guardian-profile h2,
+.guardian-introduction h2,
+.traditions-page h2 {
+  font-size: clamp(1.85rem, 3.75vw, 3.15rem);
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+.guardian-profile h2 { scroll-margin-block-start: 1.25rem; }
+.guardian-profile-copy > .guardian-prose { margin-block-start: 0; }
+
+.guardian-title {
+  margin-block-start: .38rem;
+  color: var(--guardian-accent, var(--academy-gold));
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.guardian-honor {
+  color: var(--academy-muted);
+  font: italic 1.1rem/1.5 Georgia, "Times New Roman", serif;
+}
+
+.guardian-quotation {
+  margin-block: 1.25rem;
+  border-inline-start: 2px solid var(--guardian-accent);
+  padding-inline-start: .85rem;
+  color: var(--academy-ink);
+  font: italic clamp(1.2rem, 2vw, 1.5rem)/1.45 Georgia, "Times New Roman", serif;
+}
+
+.guardian-principle {
+  max-width: 62ch;
+  padding: .85rem 1rem;
+  border-block: 1px solid #557364;
+  background: #142f25;
+  line-height: 1.55;
+}
+
+.guardian-principle h3 {
+  margin-block-end: .2rem;
+  color: var(--guardian-accent);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.guardian-destination { margin-block-start: .45rem; }
+.guardian-footer { margin-block-start: 1rem; }
+
+.guardian-introduction {
+  inline-size: min(100%, 55rem);
+  margin: clamp(2.75rem, 6vw, 5rem) auto 0;
+  padding-block-start: clamp(1.75rem, 4vw, 3.25rem);
+  border-block-start: 1px solid var(--academy-line);
+}
+
+.guardian-introduction-portrait {
+  inline-size: min(100%, 12rem);
+}
+
+.guardian-introduction blockquote {
+  max-width: 55ch;
+  margin-block: .85rem .6rem;
+  font: 1.15rem/1.55 Georgia, "Times New Roman", serif;
+}
+
+.guardian-expression {
+  max-width: 60ch;
+  color: var(--academy-muted);
+  font-style: italic;
+  line-height: 1.6;
+}
+
+.traditions-heading {
+  padding-block-end: clamp(1.5rem, 4vw, 2.75rem);
+  border-block-end: 1px solid var(--academy-line);
+}
+
+.traditions-founding,
+.traditions-council,
+.traditions-list,
+.traditions-promise {
+  margin-block-start: clamp(2rem, 5vw, 4rem);
+}
+
+.traditions-council {
+  max-width: 60rem;
+  margin-inline: auto;
+}
+
+.traditions-council > p { margin-block: .7rem 1.25rem; }
+
+.traditions-list {
+  max-width: 54rem;
+  margin-inline: auto;
+}
+
+.traditions-list dl { margin-block-start: 1rem; }
+
+.traditions-list dl > div {
+  display: grid;
+  gap: .3rem 1.25rem;
+  padding-block: .9rem;
+  border-block-start: 1px solid var(--academy-line);
+}
+
+.traditions-list dt {
+  color: var(--academy-gold);
+  font: 1.2rem/1.4 Georgia, "Times New Roman", serif;
+}
+
+.traditions-list dd {
+  color: var(--academy-muted);
+  line-height: 1.65;
+}
+
+.traditions-promise {
+  max-width: 51rem;
+  margin-inline: auto;
+  padding: clamp(1.25rem, 5vw, 3.65rem);
+  border: 1px solid #c5a264;
+  background: #f3e8cf;
+  color: #253226;
+  box-shadow: inset 0 0 0 5px #e8d6ad;
+  text-align: center;
+}
+
+.traditions-promise > p {
+  margin-block: .7rem 1.3rem;
+  color: #534126;
+  line-height: 1.55;
+}
+
+.traditions-promise blockquote {
+  font: clamp(1.1rem, 2.3vw, 1.5rem)/1.55 Georgia, "Times New Roman", serif;
+}
+
+.traditions-promise blockquote p + p { margin-block-start: .35rem; }
+
+.traditions-promise blockquote p:last-child {
+  margin-block-start: 1.25rem;
+  color: #62451f;
+  font-style: italic;
+}
+
+@media (min-width: 35rem) {
+  .guardian-introduction {
+    grid-template-columns: minmax(0, 14rem) minmax(0, 1fr);
+  }
+
+  .guardian-introduction-portrait { inline-size: 100%; }
+  .traditions-list dl > div { grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr); }
+}
+
+@media (min-width: 43rem) {
+  .guardian-profile {
+    grid-template: "portrait heading" auto "portrait copy" 1fr / minmax(0, 23rem) minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .guardian-profile:nth-child(even) {
+    grid-template: "heading portrait" auto "copy portrait" 1fr / minmax(0, 1fr) minmax(0, 23rem);
+  }
+
+  .guardian-profile-heading { grid-area: heading; }
+  .guardian-profile-copy { grid-area: copy; }
+  .guardian-profile-portrait { grid-area: portrait; }
+
+  .traditions-founding {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 20rem);
+  }
+}
+
+@media (min-width: 56rem) {
+  .guardian-hero {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+  }
+
+  .guardian-hero h1 { font-size: clamp(2.65rem, 5vw, 3.65rem); }
+}

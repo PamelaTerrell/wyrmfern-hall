@@ -3,10 +3,11 @@ import type { Artwork } from "@/content/schools";
 type AcademyArtworkProps = {
   artwork: Artwork;
   sizes: string;
-  kind: "crest" | "scene";
+  kind: "crest" | "scene" | "portrait";
   decorative?: boolean;
   highPriority?: boolean;
   originalForPrint?: boolean;
+  lazy?: boolean;
 };
 
 export function AcademyArtwork({
@@ -16,9 +17,11 @@ export function AcademyArtwork({
   decorative = false,
   highPriority = false,
   originalForPrint = false,
+  lazy = false,
 }: AcademyArtworkProps) {
   const stem = artwork.src.slice("/images/".length, -".png".length);
-  const widths = kind === "crest" ? [160, 384] : [480, 800, 1200, artwork.width];
+  const widths = kind === "crest" ? [160, 384] :
+    kind === "portrait" ? [480, 800, artwork.width] : [480, 800, 1200, artwork.width];
   const srcSet = widths
     .map((width) => `/images/academy/${stem}-${width}.avif ${width}w`)
     .join(", ");
@@ -33,7 +36,7 @@ export function AcademyArtwork({
         height={artwork.height}
         alt={decorative ? "" : artwork.alt}
         fetchPriority={highPriority ? "high" : undefined}
-        loading={highPriority ? "eager" : undefined}
+        loading={highPriority ? "eager" : lazy ? "lazy" : undefined}
         decoding="async"
       />
     </picture>

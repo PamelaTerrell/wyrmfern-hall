@@ -2,8 +2,10 @@ import Link from "next/link";
 import type { CSSProperties } from "react";
 import { AcademyArtwork } from "@/components/academy/artwork";
 import { AcademyFrame } from "@/components/academy/frame";
+import { GuardianIntroduction } from "@/components/academy/guardian-introduction";
 import { publicPageMetadata } from "@/app/seo";
 import { estateMapPath } from "@/content/estate";
+import { aurevandor } from "@/content/guardians";
 import { academy, schools } from "@/content/schools";
 
 const welcome = "Beyond these doors lie four extraordinary worlds of learning. Follow your curiosity and choose a school to explore.";
@@ -74,6 +76,8 @@ export default function GreatHallPage() {
           ))}
         </ul>
       </nav>
+
+      <GuardianIntroduction guardian={aurevandor} />
     </AcademyFrame>
   );
 }

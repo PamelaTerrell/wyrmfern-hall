@@ -24,6 +24,10 @@ Sleeping Garden restores the current position and completed investigations on re
 
 The interactive Wyrmfern Estate map is open to visitors. From the Great Hall, visitors can explore an illustrated view of the grounds, visit five existing destinations, and read about four landmarks awaiting discovery. Additional destinations can open as their stories and routes are approved.
 
+## Phase IV-C · Guardians, history and traditions
+
+The five guardian profiles, their Great Hall and school introductions, and the academy’s history and traditions are available to visitors. The Council of Guardians appears within the history page, and the Explorer’s Promise is available as voluntary reading. The Chronicle of Discoveries remains a future concept.
+
 ## Later direction
 
 Add adventure formats as reviewed content is ready. Explore illustrated stories, printable activities, and other formats as learning needs emerge. Validate homeschool families' needs, subject coverage, and the ability to sustain educational and editorial review before pursuing a comprehensive learning companion.

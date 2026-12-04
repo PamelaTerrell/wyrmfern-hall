@@ -42,11 +42,17 @@ The seven new original PNGs are listed in [the checksum manifest](phase-iii-artw
 
 ## Phase IV-B estate map
 
-The Great Hall links to the public map at `/estate-map`. The map uses a self-referencing canonical, the estate illustration for social sharing, and `index, follow`. It appears in the eleven-page sitemap. The Lantern Vault remains excluded.
+The Great Hall links to the public map at `/estate-map`. The map uses a self-referencing canonical, the estate illustration for social sharing, and `index, follow`. The Lantern Vault remains excluded from the sitemap.
 
 Add future landmarks to the [typed estate catalog](../src/content/estate.ts) with a stable ID, name, description, and coordinates given as percentages from the top-left corner of the uncropped illustration. Check placement at desktop and tablet widths. A future destination has no link. To open it, set its status to `available` and provide the existing route and entrance label. The catalog supplies both the map overlay and directory, so a new landmark needs no separate interface. Keep the Lantern Vault out of the catalog.
 
 The route renders the shared `AcademyArtwork` with an original PNG fallback. The client explorer holds only the current selection in memory. Its marker layer aligns with the image box at the original 3:2 aspect ratio. The directory remains available at every width and with failed imagery. The [estate artwork manifest](phase-iv-b-artwork.sha256) records the source PNG. The AVIF widths are 480, 800, 1200, and 1536 pixels.
+
+## Phase IV-C guardians and traditions
+
+The [guardian catalog](../src/content/guardians.ts) defines stable guardian IDs and section slugs, school association, portrait, authored content, and links to existing destinations. Refer to guardians by ID when future adventure content needs a character reference. The Great Hall and school introductions read the same records as the guardian profiles. The traditions page reuses Aurevandor’s founding history and reads the approved traditions and Promise from a [separate content module](../src/content/traditions.ts).
+
+Both pages are server-rendered at `/guardians` and `/traditions`, with native links to guardian headings and no new client state, collection, or persistence. They use self-referencing production canonicals and `index, follow`, and appear in the thirteen-page public sitemap. Portrait delivery uses 480, 800 and 1086 pixel AVIFs. The council scene uses 480, 800, 1200 and 1671 pixels. Shared artwork preserves the aspect ratio and original PNG fallback. Below-the-fold portraits load lazily. Run `shasum -a 256 -c docs/official-artwork.sha256` to verify all 24 approved originals.
 
 ## Verification before release
 

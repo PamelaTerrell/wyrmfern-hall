@@ -102,3 +102,7 @@ Use native labeled choices, specific feedback, and hints that move from a broad 
 ## Estate map
 
 Keep the approved map fully visible at its original aspect ratio. Use small gold lanterns over the landmarks, with larger button targets and a ring to indicate selection. Place names, descriptions, and entrances in a separate parchment panel. The emerald destination directory provides the same controls as the markers and takes priority on narrow screens. Selecting a landmark moves focus to its detail heading. Future landmarks use the plain status “Awaiting discovery.”
+
+## Guardians and traditions
+
+Use the individual portraits as the definitive character references. Preserve the full 3:4 portrait frame, including horns, eyes, clothing, and signature objects. Use school accents for titles and rules within the established emerald and antique-gold palette. Preserve the final council illustration at its original aspect ratio so all five guardians and their individual table runners remain in view. The Great Hall and school pages use a compact guardian introduction after their main navigation and adventure links. The guardian pages use spacious editorial sections and the Explorer’s Promise uses a readable parchment inscription.

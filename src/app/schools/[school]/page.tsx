@@ -3,9 +3,11 @@ import { notFound } from "next/navigation";
 import type { CSSProperties } from "react";
 import { AcademyArtwork } from "@/components/academy/artwork";
 import { AcademyFrame } from "@/components/academy/frame";
+import { GuardianIntroduction } from "@/components/academy/guardian-introduction";
 import { publicPageMetadata } from "@/app/seo";
 import { findSchool, schools } from "@/content/schools";
 import { adventurePath, findAdventure } from "@/content/adventures";
+import { findSchoolGuardian } from "@/content/guardians";
 import "@/components/adventure/adventure.css";
 
 type SchoolPageProps = { params: Promise<{ school: string }> };
@@ -35,6 +37,7 @@ export async function generateMetadata({ params }: SchoolPageProps) {
 export default async function SchoolPage({ params }: SchoolPageProps) {
   const school = await resolveSchool(params);
   const adventures = school.adventureRefs.map(findAdventure).filter((adventure) => adventure !== undefined);
+  const guardian = findSchoolGuardian(school.id);
 
   return (
     <AcademyFrame navigation="great-hall">
@@ -93,6 +96,7 @@ export default async function SchoolPage({ params }: SchoolPageProps) {
             ))}
           </section>
         )}
+        {guardian && <GuardianIntroduction guardian={guardian} />}
       </article>
     </AcademyFrame>
   );
