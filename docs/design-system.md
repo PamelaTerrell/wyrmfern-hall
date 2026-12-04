@@ -110,3 +110,9 @@ Use the individual portraits as the definitive character references. Preserve th
 ## Beginning-reader adventures
 
 Keep the illustrated academy atmosphere and introduce one short question at a time. Use 48 CSS pixel controls where practical, native radio labels, a visible focus indicator and clear optional hints. Announce discovery counts in text and pair them with seed symbols. Give each counted item its own accessible control without adding duplicate counts. Use deterministic outlines and spoken or text equivalents for patterns, shapes and bean growth. Print the worksheets with dark outlines, generous writing space and light backgrounds. Place the certificate name above the rule measured on the original artwork.
+
+## Wyrmkeeper clockwork
+
+Use rich burgundy, antique gold, aged bronze, dark mahogany and warm lantern light around spacious parchment investigations. Eight gear symbols accompany the textual discovery count. Technical diagrams use disciplined linework, labels and numeric equivalents, and controls retain visible focus and large targets. Decorative dials, gears, manuscripts, formulas and seals in the approved scenes provide atmosphere. Technical diagrams carry the factual instruction, and official crests retain their institutional role.
+
+Use fixed gear axes, visible pitch circles and clear rotation markers in the gear lab. Stepping updates the model and its text without continuous movement. Pendulum motion starts only on request, with explicit pause and reset, static numerical periods and manual snapshots for reduced motion. Keep rapidly updating elapsed time outside live announcements. Retain original scene aspect ratios, print the certificate from its PNG, and center the recipient’s name within the artwork’s blank line. Print the journal and observation sheet with grayscale-readable diagrams, writing space and generous contrast.

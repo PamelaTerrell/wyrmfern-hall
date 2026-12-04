@@ -2,6 +2,7 @@
 
 import { useLayoutEffect, useRef, useState, type Ref } from "react";
 import type { Investigation as Question } from "@/content/adventures";
+import { StoppedClock } from "./clockwork-labs";
 import { LearningActivity } from "./learning-activity";
 import { LearningIcon } from "./learning-figures";
 
@@ -16,12 +17,14 @@ export function Investigation({
   solved,
   onSolve,
   earlyReader,
+  focusHeading,
   headingRef,
 }: {
   question: Question;
   solved: boolean;
   onSolve: () => void;
   earlyReader?: boolean;
+  focusHeading?: boolean;
   headingRef?: Ref<HTMLHeadingElement>;
 }) {
   const [choice, setChoice] = useState<number | null>(null);
@@ -53,8 +56,9 @@ export function Investigation({
 
   return (
     <section className="adventure-investigation" aria-labelledby={`${id}-title`}>
-      <h3 id={`${id}-title`} ref={headingRef} tabIndex={earlyReader ? -1 : undefined}>{title}</h3>
+      <h3 id={`${id}-title`} ref={headingRef} tabIndex={focusHeading ? -1 : undefined}>{title}</h3>
       <div>
+        {question.diagram === "stopped-clock" && <StoppedClock />}
         {question.activity && question.activity.kind !== "sequence" && <LearningActivity activity={question.activity} solved={solved} />}
         <fieldset disabled={solved}>
           <legend>{question.question}</legend>

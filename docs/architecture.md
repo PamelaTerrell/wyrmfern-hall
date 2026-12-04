@@ -60,9 +60,21 @@ Adventure 002 is authored in `src/content/adventures/missing-seeds.ts`. The Fern
 
 Each adventure uses its own version 1 session record under `wyrmfern:adventure:<adventure-id>`. Missing Seeds uses the investigation ID as the saved position, plus the existing letter and completion positions. The validator checks the order in which discoveries unlock. The Fernling shelf reads that same validated record to show a continuation link. Counting interactions, choices, hints and the optional certificate name stay in memory. Replay clears only the current adventure record.
 
-The activity types cover exact counting, comparison, illustrated choice, repeated patterns and sequencing. Deterministic figures are shared by the player and printable activity book. The certificate reuses the shared print controls with the Fernling name-line geometry and an accessible transcript. The activity book, experiment and family guide use the shared resource layout. All four routes use self-referencing production canonicals and `index, follow`, and appear in the seventeen-page public sitemap.
+The activity types cover exact counting, comparison, illustrated choice, repeated patterns and sequencing. Deterministic figures are shared by the player and printable activity book. The certificate reuses the shared print controls with the Fernling name-line geometry and an accessible transcript. The activity book, experiment and family guide use the shared resource layout. All four routes use self-referencing production canonicals and `index, follow`, and appear in the public sitemap.
 
 The [official artwork manifest](official-artwork.sha256) records all 32 original PNGs. Eight Fernling originals use their native aspect ratios and the established AVIF widths of 480, 800, 1200 and native width. The illustrated letter and certificate retain their lettering. The certificate prints the original PNG.
+
+## Phase IV-E · The Riddle of the Ancient Clock
+
+Adventure 003 uses the shared catalog, player, hints, feedback, certificate and printable resource wrappers. The Wyrmkeeper school shelf and Thornevale’s profile use the catalog’s common route. Four investigation chapters contain eight steps, and completion is Chapter V. The adventure, paper journal, experiment and family guide have unique metadata with self-referencing production canonicals and `index, follow`. All four routes appear in the twenty-one-page public sitemap.
+
+The pure [clockwork math module](../src/content/adventures/clockwork-math.ts) supplies analog clock angles, time conversion, signed gear displacement and elapsed-time pendulum motion. Readable SVG diagrams are shared with the journal. The ideal gear pair uses a 12-tooth driver, compatible simplified profiles, pitch radii proportional to teeth and center spacing equal to the sum of pitch radii. Driven displacement is −driver displacement × driver teeth ÷ driven teeth. The displayed ratio uses driven teeth ÷ driver teeth. The model omits backlash, friction, loads and deformation.
+
+The pendulum lab displays calculated periods before any animation. It uses T = 2π√(L/g) with g = 9.81 m/s² and θ(t) = θ₀ cos(√(g/L)t) from an 8° release, with length in meters. A user-controlled frame loop tracks elapsed time, pauses in a hidden tab, and is cleaned up when leaving the chapter. Static numerical results and quarter-second snapshots are available with reduced motion. The physical experiment has its own ungated virtual lab. Run `node --experimental-strip-types --test tests/clockwork-math.test.mjs` using the project’s Node 22 environment.
+
+The version 1 session record follows the established schema. Only the adventure position and completed IDs accompany the version. Laboratory settings, measurements, answers, hints, journal responses and optional certificate names stay out of storage and network requests. Replay clears the Wyrmkeeper key alone. Achievement requires all eight discoveries.
+
+The [artwork manifest](official-artwork.sha256) records all 40 original PNGs. The eight clockwork scenes use the shared artwork component with AVIF widths of 480, 800, 1200 and the native width. Their original PNGs remain the fallbacks, and the certificate uses its PNG for printing. Verify with `shasum -a 256 -c docs/official-artwork.sha256`.
 
 ## Verification before release
 

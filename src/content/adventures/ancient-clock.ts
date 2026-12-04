@@ -1,0 +1,198 @@
+import type { Artwork } from "@/content/schools";
+import type { Adventure } from "./types";
+
+function scene(stem: string, alt: string, width: number, height = 941): Artwork {
+  return { src: `/images/wyrmkeeper-${stem}.png`, width, height, alt };
+}
+
+export const ancientClock: Adventure = {
+  id: "wyrmkeeper-ancient-clock",
+  slug: "the-riddle-of-the-ancient-clock",
+  school: "wyrmkeeper",
+  guardianId: "thornevale",
+  title: "The Riddle of the Ancient Clock",
+  description: "An extraordinary clock has fallen silent within the Grand Library. Join Thornevale on a mysterious journey through hidden mechanical chambers, ancient inventions and forgotten discoveries. Use mathematics, scientific reasoning and ingenuity to restore the rhythm of time.",
+  ages: [10, 12],
+  minutes: [25, 35],
+  subject: "Mathematics, physics and mechanical engineering",
+  supportingSubjects: ["Scientific reasoning", "Historical awareness", "Evidence interpretation", "Technical diagram reading", "Logical deduction", "Experimental design", "Problem-solving"],
+  access: "Free",
+  objectives: [
+    "Read an analog clock, find elapsed time and compare measurements in the same unit.",
+    "Use tooth counts to predict the direction and relative motion of two external gears.",
+    "Compare pendulum periods and plan a fair test that changes only length.",
+    "Use maintenance records and test measurements to evaluate a proposed repair.",
+  ],
+  presentation: {
+    theme: "wyrmkeeper",
+    schoolLabel: "Wyrmkeeper School",
+    number: "003",
+    location: "The Grand Library",
+    letterFrom: "From Thornevale, Keeper of Ancient Knowledge",
+    beginLabel: "Begin the investigation",
+    finishLabel: "Witness the Awakening of Time",
+  },
+  cover: scene("ancient-clock", "Thornevale holds a scholarly book beside an astronomical clock, mechanical drawings and brass instruments.", 1672),
+  introduction: {
+    title: "Thornevale’s invitation",
+    artwork: scene("thornevale-invitation", "A burgundy folio with a golden seal among a pocket watch, magnifying glass, quill and mechanical manuscripts.", 1536, 1024),
+    narrative: [],
+    salutation: "Dear Keeper of Knowledge,",
+    letter: [
+      "An extraordinary mystery has arisen within our Grand Library.",
+      "The ancient clock has fallen silent, and its magnificent mechanisms refuse to turn.",
+      "I have uncovered several curious clues, but solving this mystery will require a sharp mind, careful observation and a willingness to think differently.",
+      "Bring your curiosity. Time itself awaits our discovery.",
+    ],
+    closing: "Yours in knowledge,",
+    signature: "Thornevale",
+    motto: "Keeper of Ancient Knowledge",
+  },
+  chapters: [
+    {
+      id: "silent-clock",
+      title: "The Silent Clock",
+      artwork: scene("silent-clock", "Thornevale stands at an open journal in a moonlit Gothic chamber beside the clock’s motionless pendulum.", 1672),
+      narrative: [
+        "For centuries, an extraordinary astronomical clock has stood within the Grand Library.",
+        "Its golden mechanisms measure the passing hours, while its celestial dials represent movements in the heavens.",
+        "But something unusual has happened.",
+        "The clock has fallen silent.",
+        "Its pendulum hangs motionless, and its magnificent gears no longer turn.",
+        "Thornevale opens an investigation journal.",
+        "“Every mystery leaves clues, my curious explorer. Let us begin with something we often take for granted — time itself.”",
+      ],
+      investigations: [
+        {
+          id: "missing-minutes", title: "The Missing Minutes", diagram: "stopped-clock",
+          question: "The clockmaker recorded the inspection at 8:50 that morning. How much time passed between the inspection and the time shown on the stopped clock?",
+          choices: ["35 minutes", "45 minutes", "55 minutes"], correct: 1,
+          feedback: ["That covers the time after nine. What about the minutes before nine?", "", "Check the two intervals separately and add them once."],
+          hints: ["First calculate the time from 8:50 to 9:00.", "Add 10 minutes and 35 minutes."],
+          explanation: "From 8:50 to 9:00 is 10 minutes. From 9:00 to 9:35 is another 35 minutes. 10 + 35 = 45 minutes. The stopped reading is a clue. It cannot establish on its own when the mechanism failed.",
+        },
+        {
+          id: "clockmakers-measurements", title: "The Clockmaker’s Measurements",
+          question: "The clockmaker’s journal describes a test cycle lasting 2 minutes and 30 seconds. How many seconds are in this test cycle?",
+          choices: ["120 seconds", "150 seconds", "230 seconds"], correct: 1,
+          feedback: ["You have converted the two minutes. Include the remaining seconds as well.", "", "A minute has 60 seconds. Convert the minutes before adding."],
+          hints: ["One minute contains 60 seconds.", "Multiply 2 by 60, then add 30."],
+          explanation: "2 × 60 + 30 = 150 seconds. Using consistent units makes it possible to compare different measurements.",
+        },
+      ],
+    },
+    {
+      id: "turning-gears",
+      title: "The Chamber of Turning Gears",
+      artwork: scene("chamber-of-turning-gears", "Thornevale reads an engineering manuscript near elevated walkways and enormous brass gears.", 1672),
+      narrative: [
+        "Behind the clock lies a hidden chamber filled with enormous brass gears.",
+        "Thornevale examines an ancient engineering manuscript.",
+        "“Observe carefully. Even the smallest gear may have an extraordinary influence upon the greatest machine.”",
+      ],
+      laboratory: "gears",
+      investigations: [
+        {
+          id: "gear-direction", title: "Which Way Will It Turn?",
+          question: "Two externally meshing gears share a point of contact. The driving gear rotates clockwise. Which direction will the driven gear rotate?",
+          choices: ["Clockwise", "Counterclockwise", "It will remain stationary"], correct: 1,
+          feedback: ["Watch how the teeth travel at the contact point on the opposite side of the second axle.", "", "The touching teeth transmit motion to the second gear."],
+          hints: ["Observe where the teeth meet.", "Two externally meshing gears rotate in opposite directions."],
+          explanation: "When one external gear turns clockwise, its teeth push the neighboring gear counterclockwise. This relationship applies to the external pair shown in the laboratory.",
+        },
+        {
+          id: "gear-ratio", title: "The Secret of the Gear Ratio",
+          question: "A 12-tooth driver turns a 24-tooth gear. If the driver completes four rotations, how many rotations does the driven gear complete?",
+          choices: ["2 rotations", "4 rotations", "8 rotations"], correct: 0,
+          feedback: ["", "Equal turns would require equal tooth counts.", "Think about whether the gear with twice as many teeth needs more or fewer rotations."],
+          hints: ["The driven gear has twice as many teeth.", "It completes half as many rotations as the driving gear."],
+          explanation: "The driven-to-driver ratio is 24:12, or 2:1. Four driving rotations produce two driven rotations in the opposite direction. Verify this with the 24-tooth gear and four full steps.",
+        },
+      ],
+    },
+    {
+      id: "pendulums-secret", title: "The Pendulum’s Secret",
+      artwork: scene("pendulums-secret", "Thornevale studies a monumental pendulum and three smaller experimental pendulums in a vaulted chamber.", 1671),
+      narrative: [
+        "Thornevale leads the explorer into a magnificent chamber dedicated to the science of motion.",
+        "An enormous golden pendulum hangs beneath the vaulted ceiling.",
+        "Three smaller experimental pendulums stand nearby.",
+        "“There is a remarkable rhythm hidden within the laws of nature. Mathematics helps us understand that rhythm.”",
+      ],
+      laboratory: "pendulums",
+      investigations: [
+        {
+          id: "slower-pendulum", title: "The Slower Pendulum",
+          question: "Under otherwise identical conditions, which pendulum takes longer to complete one full back-and-forth swing?",
+          choices: ["The 25 cm pendulum", "The 100 cm pendulum", "Both take the same amount of time"], correct: 1,
+          feedback: ["Compare the periods listed for the short and long pendulums.", "", "Check what changes when you select a longer length."],
+          hints: ["Compare their lengths.", "In this experiment, a longer pendulum has a longer period."],
+          explanation: "The 100 cm pendulum takes about 2.01 seconds per complete oscillation. The 25 cm pendulum takes about 1.00 second. The longer pendulum takes about twice as long because it is four times as long. Try those lengths in the laboratory.",
+        },
+        {
+          id: "fair-experiment", title: "A Fair Experiment",
+          question: "Thornevale wants to investigate how pendulum length affects period. Which experiment provides the fairest comparison?",
+          choices: ["Change the length while keeping the bob, release angle and measurement method the same.", "Change the length, bob and release angle at the same time.", "Push one pendulum harder and compare it with another."], correct: 0,
+          feedback: ["", "With three changes, it would be difficult to tell which caused the result.", "A push changes the way the pendulum starts. Try keeping the release the same."],
+          hints: ["A fair experiment changes one main variable at a time.", "Keep the other relevant conditions as consistent as possible."],
+          explanation: "Changing only the length makes it easier to investigate its effect. Repeating measurements and averaging them helps reduce the influence of random measurement error.",
+        },
+      ],
+    },
+    {
+      id: "clockmakers-workshop", title: "The Forgotten Clockmaker’s Workshop",
+      artwork: scene("forgotten-clockmakers-workshop", "Thornevale stands to the right of a workbench with antique clocks, a damaged gear and a closed cabinet.", 1671),
+      narrative: [
+        "Within a forgotten workshop, Thornevale discovers an ancient clockmaker’s journal.",
+        "Beside it lies a damaged gear.",
+        "“The clockmaker may have departed long ago, but knowledge has a remarkable way of surviving the passage of time.”",
+        "“Somewhere among these forgotten inventions lies the answer we seek.”",
+      ],
+      laboratory: "evidence",
+      investigations: [
+        {
+          id: "missing-mechanism", title: "The Missing Mechanism",
+          question: "The candidate gears have the same tooth module and compatible bores and tooth profiles. Which gear meets the clockmaker’s required speed and fixed spacing?",
+          choices: ["A compatible 12-tooth gear", "A compatible 24-tooth gear", "A compatible 36-tooth gear"], correct: 1,
+          feedback: ["The matching tooth count would give equal speeds. Check the required driven speed.", "", "Three times as many teeth would make the driven gear turn at a third of the speed."],
+          hints: ["The driven gear must rotate at half the driving gear’s speed.", "The driven gear needs twice as many teeth as the 12-tooth driving gear."],
+          explanation: "12 × 2 = 24 teeth. This restores the 2:1 ratio and matches the original spacing with the same tooth module. Real replacement also requires checking dimensions, materials, strength and tolerances.",
+        },
+        {
+          id: "final-test", title: "The Final Test",
+          question: "The academy’s clockkeeper has installed the replacement. Which record matches the intended relationship of six clockwise driving turns to three counterclockwise driven turns?",
+          choices: ["A. Six driving rotations and six driven rotations, both clockwise.", "B. Six driving rotations clockwise and three driven rotations counterclockwise.", "C. Six driving rotations clockwise and twelve driven rotations counterclockwise."], correct: 1,
+          feedback: ["Check both the number of turns and the direction of the driven gear.", "", "The direction is right. The driven gear should turn fewer times than the driver."],
+          hints: ["The driven gear should rotate half as many times as the driving gear.", "Externally meshing gears rotate in opposite directions."],
+          explanation: "A 2:1 ratio produces three driven turns for six driving turns, in the opposite direction. This supports the intended transmission relationship. The clockkeeper performs the rest of the system checks before returning the clock to service.",
+        },
+      ],
+    },
+  ],
+  completion: {
+    title: "The Awakening of Time",
+    artwork: scene("awakening-of-time", "Morning light reaches the restored astronomical clock as Thornevale looks on from a library balcony.", 1671),
+    narrative: [
+      "After the replacement gear is installed and the remaining clock mechanisms are checked, the ancient clock begins working again.",
+      "Morning sunlight streams through the Grand Library’s magnificent windows.",
+      "The restored clock’s mechanisms turn, and its pendulum resumes its steady rhythm.",
+      "“Listen, my extraordinary explorer. The ancient clock has found its rhythm once more.",
+      "Through mathematics, observation and careful reasoning, you have uncovered knowledge that lay forgotten for generations.",
+      "Remember, the greatest inventions begin not with answers, but with questions.",
+      "It is my distinguished pleasure to honor you as a Keeper of Time.”",
+    ],
+  },
+  achievement: {
+    title: "Keeper of Time",
+    school: "Wyrmkeeper School",
+    artwork: scene("keeper-of-time-certificate", "Burgundy-and-gold certificate with Thornevale, the astronomical clock and a golden hourglass seal.", 1536, 1024),
+    text: ["You completed eight investigations through mathematical reasoning, scientific curiosity and persistence.", "This certificate celebrates a fictional Wyrmfern Hall achievement."],
+    transcript: "Wyrmfern Hall. Wyrmkeeper School. Certificate of Discovery. Keeper of Time. Proudly presented to {name} for completing The Riddle of the Ancient Clock. In recognition of mathematical reasoning, scientific curiosity, ingenuity and the pursuit of ancient knowledge. Thornevale. Keeper of Ancient Knowledge. Knowledge is a treasure.",
+    nameLine: { left: 30.4, width: 39.2, bottom: 50, scale: 3.2 },
+  },
+  resources: [
+    { slug: "journal", label: "Clockmaker’s Investigation Journal" },
+    { slug: "experiment", label: "The Pendulum Experiment" },
+    { slug: "family-guide", label: "Family Learning Guide" },
+  ],
+};

@@ -21,6 +21,7 @@ export type Investigation = {
   hints: readonly [string, string];
   explanation: string;
   activity?: Activity;
+  diagram?: "stopped-clock";
   figures?: readonly [LearningFigure, LearningFigure, LearningFigure];
   expanded?: string;
 };
@@ -32,6 +33,7 @@ export type Chapter = {
   narrative: readonly string[];
   discovery?: readonly string[];
   diagram?: ScienceDiagram;
+  laboratory?: "gears" | "pendulums" | "evidence";
   vocabulary?: readonly Vocabulary[];
   evidence?: string;
   investigations: readonly Investigation[];
@@ -51,11 +53,13 @@ export type Adventure = {
   access: "Free";
   objectives: readonly string[];
   presentation?: {
+    theme?: "wyrmkeeper";
     schoolLabel: string;
     number: string;
     location: string;
     letterFrom: string;
     beginLabel: string;
+    finishLabel?: string;
   };
   cover: Artwork;
   introduction: {

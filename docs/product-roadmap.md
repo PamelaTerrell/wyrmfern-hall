@@ -32,6 +32,10 @@ The five guardian profiles, their Great Hall and school introductions, and the a
 
 Fernling School’s free adventure with Fernwyn is publicly available. It includes seven beginning-reader investigations, separate session progress, the Keeper of the Seeds certificate, an activity book, a bean-growing activity and a family guide. Suggested ages are 4–6 and the 10–15 minute estimate is pending validation with families. The adventure and all three resources appear in the public sitemap.
 
+## Phase IV-E · The Riddle of the Ancient Clock
+
+Wyrmkeeper School’s free adventure with Thornevale is publicly available. It includes five chapters, eight investigations, gear and pendulum laboratories, private session progress, and the Keeper of Time certificate. The adventure, journal, supervised experiment and family guide appear in the public sitemap. Ages 10–12 are suggested and the 25–35 minute estimate remains pending family validation.
+
 ## Later direction
 
 Add adventure formats as reviewed content is ready. Explore illustrated stories, printable activities, and other formats as learning needs emerge. Validate homeschool families' needs, subject coverage, and the ability to sustain educational and editorial review before pursuing a comprehensive learning companion.

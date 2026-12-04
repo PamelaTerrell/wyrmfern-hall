@@ -1,0 +1,117 @@
+.clockwork-preview {
+  position: relative;
+  isolation: isolate;
+}
+
+.clockwork-preview::before {
+  content: "";
+  position: absolute;
+  inset: -1.5rem -.8rem 0;
+  z-index: -1;
+  border-radius: 1rem;
+  background: radial-gradient(ellipse at 12% 0%, #61313b, #321d25 56%, #241820);
+}
+
+.clockwork-preview :is(.garden-adventure, .adventure-print-resource) {
+  --garden-gold: #f4ce93;
+  --garden-line: #a67b52;
+  --garden-paper: #f7ecd5;
+  --garden-ink: #2d221b;
+}
+
+.wyrmkeeper-adventure :is(.adventure-meta, .adventure-session-note) { color: #f5e4d5; }
+.wyrmkeeper-adventure .adventure-progress li { background: #38232a; color: #dfc7bd; }
+.wyrmkeeper-adventure .adventure-progress .adventure-lantern-lit {
+  background: #744434;
+  color: #ffe8af;
+  outline: 1px solid #dcc18b;
+}
+.wyrmkeeper-adventure .adventure-certificate-name { color: #462328; }
+.wyrmkeeper-adventure .adventure-stage-lead picture { box-shadow: 0 .8rem 2rem #1b0c137a; }
+.wyrmkeeper-adventure .adventure-letter { border-top: .35rem solid #754351; }
+
+.clockwork-lab {
+  padding: clamp(.8rem, 3vw, 1.5rem);
+  margin-bottom: 1.4rem;
+  border: 1px solid #b59059;
+  border-radius: .4rem;
+  background: #fff7e7;
+}
+
+.clockwork-lab h3 { color: #5e283b; margin: 0 0 .65rem; }
+.clockwork-lab figure { margin: .75rem 0; }
+.clockwork-lab summary { cursor: pointer; padding-block: .4rem; }
+.clockwork-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: .6rem;
+  margin-block: .9rem;
+}
+.clockwork-controls label { display: grid; gap: .2rem; font-weight: 700; }
+.clockwork-controls :is(button, select) { min-height: 2.85rem; }
+.clockwork-controls select {
+  color: #322324;
+  background: #fffdf6;
+  padding: .5rem 1rem .5rem .7rem;
+  border: 1px solid #725443;
+  border-radius: .35rem;
+}
+.clockwork-controls select:focus-visible { outline: 3px solid #733852; outline-offset: 3px; }
+.clockwork-controls button:disabled { opacity: 1; background: #efe1cb; color: #634f45; }
+.clockwork-readouts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10.5rem), 1fr));
+  gap: .6rem;
+}
+.clockwork-readouts div, .clockwork-evidence div {
+  padding: .5rem .7rem;
+  border: 1px solid #b99360;
+  border-radius: .35rem;
+}
+.clockwork-readouts dd, .clockwork-evidence dd { margin-bottom: 0; }
+.clockwork-evidence { display: grid; gap: .5rem; }
+.clockwork-clock, .clockwork-gears, .clockwork-pendulums {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-inline: auto;
+  color: #492c27;
+}
+.clockwork-clock { max-width: 11.5rem; }
+.clockwork-clock-figure { margin: .6rem 0 1rem; text-align: center; }
+.clockwork-gears { max-width: 23rem; }
+.clockwork-pendulums { max-width: 30rem; }
+.clockwork-navigation { margin-block: 2rem; }
+.clockwork-navigation a, .clockwork-resource a { text-decoration: underline; text-underline-offset: .2em; }
+
+.clockwork-resource section { margin-block: 1.5rem; }
+.clockwork-resource .clockwork-prompt { margin-block: 0 1rem; }
+.clockwork-resource .clockwork-writing {
+  min-height: 2.75rem;
+  background: repeating-linear-gradient(to bottom, transparent 0 1.24rem, #978575 1.24rem 1.29rem);
+}
+.clockwork-resource table { width: 100%; border-collapse: collapse; margin-block: 1rem; }
+.clockwork-resource caption { text-align: left; font-weight: 700; }
+.clockwork-resource :is(th, td) { border: 1px solid #8b6d56; padding: .45rem; text-align: left; }
+.clockwork-resource td { min-width: 2.75rem; }
+.clockwork-resource .clockwork-table-scroll { overflow: auto; padding: .15rem; }
+.clockwork-resource .clockwork-worksheet td { height: 3.1rem; }
+.clockwork-clock-exercises { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; text-align: center; margin-block: .8rem; }
+.clockwork-clock-exercises figure { margin: 0; }
+.clockwork-glossary { display: grid; gap: .4rem 1.2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+.clockwork-glossary dd { margin-bottom: 0; }
+.clockwork-print-only { display: none; }
+
+@media print {
+  .clockwork-preview::before { content: none; }
+  .clockwork-resource .clockwork-table-scroll { overflow: visible; }
+  .clockwork-resource .clockwork-writing { background: none; border-bottom: 1px solid #555; }
+  .clockwork-resource :is(.clockwork-prompt, table, figure, .clockwork-clock-exercises) { break-inside: avoid; }
+  .clockwork-resource .clockwork-print-start { break-before: page; }
+  .clockwork-resource :is(th, td) { padding: .22rem; font-size: 9pt; border-color: #555; }
+  .clockwork-resource .clockwork-clock { max-width: 1.25in; }
+  .clockwork-glossary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .clockwork-glossary > div { break-inside: avoid; }
+  .clockwork-print-only { display: inline; }
+}

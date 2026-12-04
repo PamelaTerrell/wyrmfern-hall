@@ -218,7 +218,7 @@ The Council of Guardians is a fictional gathering of Aurevandor, Fernwyn, Emberw
 - **Letters from the Guardians** are authored, fictional correspondence within academy stories.
 - **The Honoring of Discoveries** celebrates learning, perseverance and curiosity at each explorer’s own pace.
 
-The [official artwork manifest](official-artwork.sha256) records the SHA-256 checksums of all 32 approved original illustrations.
+The [official artwork manifest](official-artwork.sha256) records the SHA-256 checksums of all 40 approved original illustrations.
 
 ## The Secret of the Missing Seeds
 
@@ -227,3 +227,11 @@ In Adventure 002, Fernwyn invites a little explorer to help solve a mystery in t
 The seven investigations are Count the Seeds, Which Has More?, Find the Triangle, Finish the Pattern, The Woodland Mystery, Help a Seed Grow, and What Happens First? Fernwyn awards the Keeper of the Seeds certificate after all seven discoveries. The wildlife tracks are fictional, and the certificate’s botanical seal is ornamental.
 
 The approved illustrations are the [cover](../public/images/fernling-missing-seeds.png), [scroll invitation](../public/images/fernling-fernwyn-invitation.png), [Curious Seed House](../public/images/fernling-curious-seed-house.png), [Trail of Tiny Footprints](../public/images/fernling-trail-of-tiny-footprints.png), [Hollow of Hidden Treasures](../public/images/fernling-hollow-of-hidden-treasures.png), [Little Growing Room](../public/images/fernling-little-growing-room.png), [Garden of New Beginnings](../public/images/fernling-garden-of-new-beginnings.png), and [Keeper of the Seeds certificate](../public/images/fernling-keeper-of-the-seeds-certificate.png).
+
+## The Riddle of the Ancient Clock
+
+In Adventure 003, Thornevale, Keeper of Ancient Knowledge, invites an explorer to investigate the Grand Library’s astronomical clock. The Silent Clock opens with an apparently stopped mechanism. The Chamber of Turning Gears houses the transmission study, and The Pendulum’s Secret takes place among the library’s motion experiments. The Forgotten Clockmaker’s Workshop holds damaged parts and maintenance records. In The Awakening of Time, the academy clockkeeper has completed the checks, and the restored clock runs in morning light.
+
+The eight investigations are The Missing Minutes, The Clockmaker’s Measurements, Which Way Will It Turn?, The Secret of the Gear Ratio, The Slower Pendulum, A Fair Experiment, The Missing Mechanism, and The Final Test. Thornevale recognizes the explorer as a Keeper of Time for their reasoning, curiosity and persistence. The clock and all associated chambers belong to the Grand Library, with no additional estate landmarks. The [official portrait](../public/images/guardian-thornevale.png) remains Thornevale’s authoritative reference. The warmer golden tones in the adventure cover are an approved artistic variation.
+
+The approved illustrations are the [cover](../public/images/wyrmkeeper-ancient-clock.png), [folio invitation](../public/images/wyrmkeeper-thornevale-invitation.png), [Silent Clock](../public/images/wyrmkeeper-silent-clock.png), [Chamber of Turning Gears](../public/images/wyrmkeeper-chamber-of-turning-gears.png), [Pendulum’s Secret](../public/images/wyrmkeeper-pendulums-secret.png), [Forgotten Clockmaker’s Workshop](../public/images/wyrmkeeper-forgotten-clockmakers-workshop.png), [Awakening of Time](../public/images/wyrmkeeper-awakening-of-time.png), and [Keeper of Time certificate](../public/images/wyrmkeeper-keeper-of-time-certificate.png).

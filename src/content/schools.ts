@@ -137,7 +137,7 @@ export const schools: readonly School[] = [
       "Cryptography and logical reasoning",
       "Scientific reasoning and evidence evaluation",
     ],
-    adventureRefs: [],
+    adventureRefs: ["wyrmkeeper-ancient-clock"],
   },
   {
     id: "astral",

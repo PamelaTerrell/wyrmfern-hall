@@ -2,8 +2,7 @@ import type { CSSProperties } from "react";
 import { publicPageMetadata } from "@/app/seo";
 import { AcademyArtwork } from "@/components/academy/artwork";
 import { AcademyFrame } from "@/components/academy/frame";
-import { adventurePath } from "@/content/adventures";
-import { missingSeeds } from "@/content/adventures/missing-seeds";
+import { adventurePath, findGuardianAdventure } from "@/content/adventures";
 import { councilArtwork, guardians, guardiansPath, traditionsPath } from "@/content/guardians";
 import "@/components/academy/guardian.css";
 
@@ -35,34 +34,37 @@ export default function GuardiansPage() {
         </nav>
 
         <div className="guardian-profiles">
-          {guardians.map((guardian) => (
-            <section className="guardian-profile" key={guardian.id} aria-labelledby={guardian.slug} style={{ "--guardian-accent": guardian.accent } as CSSProperties}>
-              <header className="guardian-profile-heading">
-                <h2 id={guardian.slug} tabIndex={-1}>{guardian.name}</h2>
-                <p className="guardian-title">{guardian.title}</p>
-                <p className="guardian-honor">{guardian.honoraryTitle}</p>
-              </header>
-              <div className="guardian-profile-portrait">
-                <AcademyArtwork artwork={guardian.portrait} kind="portrait" sizes="(max-width: 43rem) min(94vw, 25rem), 23rem" lazy />
-              </div>
-              <div className="guardian-profile-copy">
-                <div className="guardian-prose">
-                  {guardian.history.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+          {guardians.map((guardian) => {
+            const adventure = findGuardianAdventure(guardian.id);
+            return (
+              <section className="guardian-profile" key={guardian.id} aria-labelledby={guardian.slug} style={{ "--guardian-accent": guardian.accent } as CSSProperties}>
+                <header className="guardian-profile-heading">
+                  <h2 id={guardian.slug} tabIndex={-1}>{guardian.name}</h2>
+                  <p className="guardian-title">{guardian.title}</p>
+                  <p className="guardian-honor">{guardian.honoraryTitle}</p>
+                </header>
+                <div className="guardian-profile-portrait">
+                  <AcademyArtwork artwork={guardian.portrait} kind="portrait" sizes="(max-width: 43rem) min(94vw, 25rem), 23rem" lazy />
                 </div>
-                <blockquote className="guardian-quotation"><p>“{guardian.expression}”</p></blockquote>
-                <section className="guardian-principle">
-                  <h3>Learning philosophy</h3>
-                  <p>{guardian.philosophy}</p>
-                </section>
-                <a className="guardian-destination" href={guardian.destination.href}>{guardian.destination.label}</a>
-                {guardian.id === missingSeeds.guardianId && (
-                  <nav className="guardian-links" aria-label="Fernwyn’s adventure">
-                    <a href={adventurePath(missingSeeds)}>{missingSeeds.title}</a>
-                  </nav>
-                )}
-              </div>
-            </section>
-          ))}
+                <div className="guardian-profile-copy">
+                  <div className="guardian-prose">
+                    {guardian.history.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+                  </div>
+                  <blockquote className="guardian-quotation"><p>“{guardian.expression}”</p></blockquote>
+                  <section className="guardian-principle">
+                    <h3>Learning philosophy</h3>
+                    <p>{guardian.philosophy}</p>
+                  </section>
+                  <a className="guardian-destination" href={guardian.destination.href}>{guardian.destination.label}</a>
+                  {adventure && (
+                    <nav className="guardian-links" aria-label={`${guardian.name}’s adventure`}>
+                      <a href={adventurePath(adventure)}>{adventure.title}</a>
+                    </nav>
+                  )}
+                </div>
+              </section>
+            );
+          })}
         </div>
 
         <nav className="guardian-links guardian-footer" aria-label="Continue exploring the academy">

@@ -6,11 +6,13 @@ import { AcademyArtwork } from "@/components/academy/artwork";
 import type { Adventure, Chapter } from "@/content/adventures";
 import { adventureSteps } from "@/content/adventures/steps";
 import { Certificate } from "./certificate";
+import { ClockEvidence, GearLab, PendulumLab } from "./clockwork-labs";
 import { Investigation } from "./investigation";
 import { restoreProgress, saveProgress, startProgress, type Progress } from "./progress";
 import { ScienceDiagram } from "./science-diagram";
 
 const sceneSizes = "(max-width: 54rem) 94vw, 48rem";
+const laboratories = { gears: GearLab, pendulums: PendulumLab, evidence: ClockEvidence };
 
 function Journal({ chapters, solved, open }: { chapters: readonly Chapter[]; solved: string[]; open: boolean }) {
   const entries = chapters.filter((chapter) => chapter.evidence && chapter.investigations.every(({ id }) => solved.includes(id)));
@@ -35,10 +37,14 @@ export function AdventurePlayer({ adventure, path }: { adventure: Adventure; pat
   const questionHeading = useRef<HTMLHeadingElement>(null);
   const focusHeading = useRef<"chapter" | "question" | null>(null);
   const { introduction, chapters, completion, achievement, presentation } = adventure;
+  const wyrmkeeper = presentation?.theme === "wyrmkeeper";
+  const earlyReader = Boolean(presentation) && !wyrmkeeper;
+  const theme = presentation ? wyrmkeeper ? " wyrmkeeper-adventure" : " fernling-adventure" : "";
   const steps = adventureSteps(adventure);
   const total = chapters.reduce((count, chapter) => count + chapter.investigations.length, 0);
   const step = steps[stage];
   const chapter = step?.chapter;
+  const Laboratory = chapter?.laboratory && laboratories[chapter.laboratory];
   const readyToContinue = step?.investigations.every(({ id }) => solved.includes(id));
   const complete = stage === steps.length && solved.length === total;
 
@@ -76,7 +82,7 @@ export function AdventurePlayer({ adventure, path }: { adventure: Adventure; pat
   }
 
   return (
-    <article className={presentation ? "garden-adventure fernling-adventure" : "garden-adventure"}>
+    <article className={`garden-adventure${theme}`}>
       <header className="adventure-mast">
         <div>
           <p className="adventure-label">{presentation ? `${presentation.schoolLabel} · Adventure ${presentation.number}` : "Lantern School · Adventure 001"}</p>
@@ -89,7 +95,7 @@ export function AdventurePlayer({ adventure, path }: { adventure: Adventure; pat
         <p role="status" aria-atomic="true">{presentation && "Discoveries completed: "}<strong>{solved.length} of {total}</strong>{!presentation && " investigation lanterns lit"}</p>
         <ol aria-hidden="true">
           {Array.from({ length: total }, (_, index) => (
-            <li key={index} className={index < solved.length ? "adventure-lantern-lit" : undefined}>{presentation ? <span className="fernling-seed-symbol" /> : index < solved.length ? "✦" : "◇"}</li>
+            <li key={index} className={index < solved.length ? "adventure-lantern-lit" : undefined}>{earlyReader ? <span className="fernling-seed-symbol" /> : wyrmkeeper ? "⚙" : index < solved.length ? "✦" : "◇"}</li>
           ))}
         </ol>
       </section>
@@ -114,7 +120,7 @@ export function AdventurePlayer({ adventure, path }: { adventure: Adventure; pat
             <button type="button" className="adventure-button" onClick={() => changeStage(0)}>
               {solved.length ? "Return to the investigation" : presentation?.beginLabel ?? "Accept the Adventure"}
             </button>
-            {presentation && <p className="fernling-adult-note">A grown-up can read with you. Take your time and ask for a hint whenever you like.</p>}
+            {earlyReader && <p className="fernling-adult-note">A grown-up can read with you. Take your time and ask for a hint whenever you like.</p>}
           </section>
         </>
       )}
@@ -130,6 +136,7 @@ export function AdventurePlayer({ adventure, path }: { adventure: Adventure; pat
             {chapter.artwork && <AcademyArtwork artwork={chapter.artwork} kind="scene" sizes={sceneSizes} highPriority />}
           </div>
           <div className="adventure-paper adventure-chapter" key={chapter.id}>
+            {Laboratory && <Laboratory />}
             {chapter.discovery && (
               <section aria-label="Scientific discovery">
                 <h3>Scientific discovery</h3>
@@ -147,7 +154,7 @@ export function AdventurePlayer({ adventure, path }: { adventure: Adventure; pat
             )}
             {!presentation && <Journal chapters={chapters} solved={solved} open={stage === steps.length - 1} />}
             {step.investigations.map((question) => (
-              <Investigation key={question.id} question={question} solved={solved.includes(question.id)} onSolve={() => illuminate(question.id)} earlyReader={Boolean(presentation)} headingRef={questionHeading} />
+              <Investigation key={question.id} question={question} solved={solved.includes(question.id)} onSolve={() => illuminate(question.id)} earlyReader={earlyReader} focusHeading={Boolean(presentation)} headingRef={questionHeading} />
             ))}
             {!readyToContinue && <p className="adventure-next-note">{presentation ? "Make this discovery to continue." : "Complete the investigations in this chapter to continue."}</p>}
             <div className="adventure-actions adventure-stage-actions">
@@ -160,7 +167,7 @@ export function AdventurePlayer({ adventure, path }: { adventure: Adventure; pat
                 disabled={!readyToContinue}
                 onClick={() => changeStage(stage + 1)}
               >
-                {presentation ? stage === steps.length - 1 ? "Visit the Garden of New Beginnings" : "Continue" :
+                {presentation ? stage === steps.length - 1 ? presentation.finishLabel ?? "Visit the Garden of New Beginnings" : "Continue" :
                   stage === steps.length - 1 ? "Reveal the Awakened Garden" : "Continue to the next chapter"}
               </button>
             </div>
