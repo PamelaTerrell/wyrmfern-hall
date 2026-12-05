@@ -1,0 +1,102 @@
+.about-page {
+  --about-gold: #eed3a1;
+  --about-line: #8f784c;
+}
+
+.about-heading {
+  border-bottom: 1px solid var(--about-line);
+  padding-bottom: clamp(1.5rem, 4vw, 2.6rem);
+}
+
+.about-heading h1 {
+  font-size: clamp(2.5rem, 7vw, 5.25rem);
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+.about-heading p {
+  color: var(--about-gold);
+  font: clamp(1.2rem, 3vw, 1.65rem) Georgia, "Times New Roman", serif;
+  margin-top: .75rem;
+}
+
+.about-page h2 {
+  color: var(--about-gold);
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  line-height: 1.14;
+  text-wrap: balance;
+}
+
+.about-page h3 {
+  font: 400 clamp(1.3rem, 2.7vw, 1.7rem)/1.2 Georgia, "Times New Roman", serif;
+}
+
+.about-page :where(p, ul) {
+  line-height: 1.65;
+  margin-block: .85rem;
+  max-width: 69ch;
+}
+
+.about-page ul {
+  list-style: disc outside;
+  padding-inline-start: 1.4rem;
+}
+
+.about-page li + li { margin-top: .42rem; }
+
+.about-introduction {
+  display: grid;
+  gap: 1.4rem 2.5rem;
+  align-items: center;
+  margin-block: clamp(1.6rem, 4vw, 3rem);
+}
+
+.about-introduction picture {
+  border: 1px solid var(--about-line);
+  box-shadow: 0 .85rem 2rem #03191185;
+}
+
+.about-section {
+  border-top: 1px solid var(--about-line);
+  padding-top: clamp(1.5rem, 4vw, 2.75rem);
+  margin-top: clamp(1.75rem, 4vw, 3rem);
+}
+
+.about-founders, .about-schools {
+  display: grid;
+  gap: 1rem;
+  margin-block: 1.2rem;
+}
+
+.about-founder {
+  background: #f4e8cb;
+  color: #292f24;
+  border: 1px solid #bd9e61;
+  padding: clamp(1rem, 3vw, 1.7rem);
+}
+
+.about-founder .about-role { color: #5e4325; margin-top: .35rem; }
+
+.about-school {
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1fr);
+  align-items: start;
+  gap: .85rem;
+  border: 1px solid var(--about-line);
+  background: #102d25;
+  padding: 1rem;
+}
+
+.about-school-crest { width: 100%; }
+.about-school a, .about-entrance { color: var(--about-gold); text-decoration: underline; text-underline-offset: .2em; }
+.about-school p { margin-block: .45rem; }
+.about-entrance { display: inline-flex; min-height: 2.75rem; align-items: center; }
+
+@media (min-width: 42rem) {
+  .about-founders, .about-schools { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 53rem) {
+  .about-introduction { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); }
+  .about-school { grid-template-columns: 4.5rem minmax(0, 1fr); }
+}

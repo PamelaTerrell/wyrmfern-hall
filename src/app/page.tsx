@@ -45,7 +45,10 @@ export default function Home() {
 
       <SecretPassage />
       <footer className="border-t border-[#d4b56a]/20 px-6 py-5 text-center text-xs text-[#c5d0c3]">
-        © 2026 Wyrmfern Hall
+        <Link href="/about" prefetch={false} className="mb-2 inline-flex min-h-11 items-center text-sm text-[#f8dfa6] underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ffe3a0]">
+          About Wyrmfern Hall
+        </Link>
+        <p>© 2026 Wyrmfern Hall</p>
       </footer>
     </main>
   );
